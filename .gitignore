@@ -37,4 +37,4 @@ mvn*
 .mvn
 
 ### 私密信息文件 ###
-application.properties
+application-dev.properties
