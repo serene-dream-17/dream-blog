@@ -9,5 +9,20 @@ import lombok.Data;
  */
 @Data
 public class LoginVO {
+    // 用户编号
+    private String userNo;
+    // 用户名
     private String username;
+    // 昵称
+    private String name;
+    // 邮箱
+    private String email;
+    // 头像
+    private String avatarUrl;
+    // JWT令牌
+    private String token;
+    // Bearer
+    private String tokenType;
+    // 过期时间(秒)
+    private Long expiresIn;
 }
