@@ -24,12 +24,12 @@
 
     <select id="selectAll" resultType="com.serenedream.blog.entity.User">
         SELECT user_no, name, username, email, status, is_deleted, gmt_create, gmt_modified, last_login_time FROM
-        blog_dream;
+        user;
     </select>
 
     <select id="selectByUsername" resultType="com.serenedream.blog.entity.User" parameterType="String">
         SELECT user_no,name,sex,username,email,password,introduction,birthday,gmt_create,avatar_url
-        FROM blog_dream
+        FROM user
         WHERE username = #{username};
     </select>
 
