@@ -3,8 +3,10 @@ package com.serenedream.blog.controller;
 import com.serenedream.blog.common.Result;
 import com.serenedream.blog.dto.LoginDTO;
 import com.serenedream.blog.dto.RegisterDTO;
+import com.serenedream.blog.service.AuthService;
 import com.serenedream.blog.vo.LoginVO;
 import com.serenedream.blog.vo.RegisterVO;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -15,6 +17,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("auth")
 @RestController
 public class AuthController {
+    @Autowired
+    AuthService authService;
     /**
      * 用户登录
      *
@@ -23,7 +27,8 @@ public class AuthController {
      */
     @PostMapping("login")
     public Result<LoginVO> login(@RequestBody LoginDTO loginDTO) {
-        return Result.success("登录成功");
+        LoginVO vo = authService.login(loginDTO);
+        return Result.success(vo,"登录成功");
     }
 
     /**
@@ -34,6 +39,7 @@ public class AuthController {
      */
     @PostMapping("register")
     public Result<RegisterVO> register(@RequestBody RegisterDTO registerDTO) {
-        return Result.success();
+        RegisterVO register = authService.register(registerDTO);
+        return Result.success(register, "注册成功");
     }
 }
