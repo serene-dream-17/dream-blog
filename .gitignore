@@ -38,3 +38,6 @@ mvn*
 
 ### 私密信息文件 ###
 application-dev.properties
+
+### http 测试文件 ###
+/http
