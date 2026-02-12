@@ -1,5 +1,8 @@
-<mapper xmlns="http://mybatis.org/schema/mybatis-mapper"
-        namespace="com.serenedream.blog.mapper.UserMapper">
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.serenedream.blog.mapper.UserMapper">
 
     <resultMap id="BaseResultMap" type="com.serenedream.blog.entity.User">
         <id property="id" column="id"/>
@@ -19,18 +22,18 @@
         <result property="lastLoginTime" column="last_login_time"/>
     </resultMap>
 
-    <select id="selectAll" resultType="User">
+    <select id="selectAll" resultType="com.serenedream.blog.entity.User">
         SELECT user_no, name, username, email, status, is_deleted, gmt_create, gmt_modified, last_login_time FROM
         blog_dream;
     </select>
 
-    <select id="selectByUsername" resultType="User" parameterType="String">
+    <select id="selectByUsername" resultType="com.serenedream.blog.entity.User" parameterType="String">
         SELECT user_no,name,sex,username,email,password,introduction,birthday,gmt_create,avatar_url
         FROM blog_dream
         WHERE username = #{username};
     </select>
 
-    <insert id="insert" parameterType="User" useGeneratedKeys="true" keyProperty="id">
+    <insert id="insert" parameterType="com.serenedream.blog.entity.User" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO user
         (
         user_no, name, sex, username, email, password, introduction, birthday,
