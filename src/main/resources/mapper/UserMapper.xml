@@ -1,0 +1,47 @@
+<mapper xmlns="http://mybatis.org/schema/mybatis-mapper"
+        namespace="com.serenedream.blog.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.serenedream.blog.entity.User">
+        <id property="id" column="id"/>
+        <result property="userNo" column="user_no"/>
+        <result property="name" column="name"/>
+        <result property="sex" column="sex"/>
+        <result property="username" column="username"/>
+        <result property="email" column="email"/>
+        <result property="password" column="password"/>
+        <result property="introduction" column="introduction"/>
+        <result property="birthday" column="birthday"/>
+        <result property="avatarUrl" column="avatar_url"/>
+        <result property="status" column="status"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="gmtModified" column="gmt_modified"/>
+        <result property="lastLoginTime" column="last_login_time"/>
+    </resultMap>
+
+    <select id="selectAll" resultType="User">
+        SELECT user_no, name, username, email, status, is_deleted, gmt_create, gmt_modified, last_login_time FROM
+        blog_dream;
+    </select>
+
+    <select id="selectByUsername" resultType="User" parameterType="String">
+        SELECT user_no,name,sex,username,email,password,introduction,birthday,gmt_create,avatar_url
+        FROM blog_dream
+        WHERE username = #{username};
+    </select>
+
+    <insert id="insert" parameterType="User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user
+        (
+        user_no, name, sex, username, email, password, introduction, birthday,
+        avatar_url, status, is_deleted, gmt_create, gmt_modified
+        )
+        VALUES
+        (
+        #{userNo}, #{name}, #{sex}, #{username}, #{email}, #{password},
+        #{introduction}, #{birthday}, #{avatarUrl}, #{status}, #{isDeleted},
+        NOW(), NOW()
+        )
+    </insert>
+
+</mapper>
