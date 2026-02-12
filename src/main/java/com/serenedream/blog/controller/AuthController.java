@@ -1,7 +1,10 @@
 package com.serenedream.blog.controller;
 
+import com.serenedream.blog.common.Result;
 import com.serenedream.blog.dto.LoginDTO;
 import com.serenedream.blog.dto.RegisterDTO;
+import com.serenedream.blog.vo.LoginVO;
+import com.serenedream.blog.vo.RegisterVO;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -19,9 +22,8 @@ public class AuthController {
      * @return 访问页面返回 login 表明当前使用的是登录接口
      */
     @PostMapping("login")
-    public String login(@RequestBody LoginDTO loginDTO) {
-        String res = loginDTO.getUsername() + loginDTO.getPassword();
-        return res;
+    public Result<LoginVO> login(@RequestBody LoginDTO loginDTO) {
+        return Result.success("登录成功");
     }
 
     /**
@@ -31,8 +33,7 @@ public class AuthController {
      * @return 访问页面返回 register 表明当前使用的是注册接口
      */
     @PostMapping("register")
-    public String register(@RequestBody RegisterDTO registerDTO) {
-        System.out.println(registerDTO);
-        return "register";
+    public Result<RegisterVO> register(@RequestBody RegisterDTO registerDTO) {
+        return Result.success();
     }
 }
