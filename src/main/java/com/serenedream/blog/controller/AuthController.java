@@ -1,9 +1,7 @@
 package com.serenedream.blog.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.serenedream.blog.dto.LoginDTO;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author: Serene Dream
@@ -15,12 +13,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     /**
      * 用户登录
-     * @param 暂无
+     *
+     * @param loginDTO 前端向后端发送登录请求时需要携带的数据
      * @return 访问页面返回 login 表明当前使用的是登录接口
      */
-    @GetMapping("login")
-    public String login(){
-        return "login";
+    @PostMapping("login")
+    public String login(@RequestBody LoginDTO loginDTO) {
+        String res = loginDTO.getUsername() + loginDTO.getPassword();
+        return res;
     }
 
     /**
