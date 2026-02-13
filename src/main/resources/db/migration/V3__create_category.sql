@@ -32,4 +32,4 @@ CREATE TABLE category
     KEY           idx_level (level),
     KEY           idx_sort_order (sort_order),
     KEY           idx_status (status)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='文章分类表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='文章分类表';

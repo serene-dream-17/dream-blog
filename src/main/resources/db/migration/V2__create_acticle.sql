@@ -36,4 +36,4 @@ CREATE TABLE article
     KEY            idx_status_publish (status, gmt_publish),
     KEY            idx_gmt_create (gmt_create),
     KEY            idx_view_count (view_count) -- 热门文章排序用
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='文章表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='文章表';
