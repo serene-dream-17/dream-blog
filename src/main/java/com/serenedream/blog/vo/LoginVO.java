@@ -2,6 +2,8 @@ package com.serenedream.blog.vo;
 
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * @author: Serene Dream
  * @DateTime: 2026/2/12 : 20:06
@@ -25,4 +27,10 @@ public class LoginVO {
     private String tokenType;
     // 过期时间(秒)
     private Long expiresIn;
+
+    // ✅ 新增权限字段
+    // 角色代码列表 ["ROLE_USER", "ROLE_ADMIN"]
+    private List<String> roles;
+    // 权限代码列表 ["article:list", "article:create"]
+    private List<String> permissions;
 }
