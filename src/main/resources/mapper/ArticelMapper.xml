@@ -49,6 +49,6 @@
         WHERE a.is_deleted = 0
           AND a.status = 1
         ORDER BY a.gmt_publish DESC
-        LIMIT ?, ?
+        LIMIT #{page}, #{len}
     </select>
 </mapper>
