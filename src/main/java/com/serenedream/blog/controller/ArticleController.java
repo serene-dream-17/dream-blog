@@ -1,10 +1,11 @@
 package com.serenedream.blog.controller;
 
+import com.serenedream.blog.common.Result;
 import com.serenedream.blog.service.ArticleService;
 import com.serenedream.blog.vo.ArticleListVO;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,9 +29,9 @@ public class ArticleController {
      * @param length 一页中会存储多少篇文章
      * @return 返回文章数据
      */
-    @GetMapping("list")
-    public List<ArticleListVO> list(@Param("page") String page, @Param("len") String length) {
+    @GetMapping("list?{page}&{len}")
+    public Result<List<ArticleListVO>> list(@PathVariable("page") String page, @PathVariable("len") String length) {
         List<ArticleListVO> list = articleService.list(page, length);
-        return list;
+        return Result.success(list, "列表显示");
     }
 }
