@@ -14,4 +14,6 @@ public interface ArticleMapper {
     List<ArticleListVO> list(@Param("page") int page, @Param("len") int length);
 
     List<ArticleListVO> selectLikeTSC(@Param("page") int page, @Param("len") int length, @Param("query") String query);
+
+    List<ArticleListVO> selectByCategory(@Param("page") int page, @Param("len") int length, @Param("category") String category);
 }

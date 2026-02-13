@@ -30,4 +30,10 @@ public class ArticleServiceImpl implements ArticleService {
         List<ArticleListVO> queryList = articleMapper.selectLikeTSC(Integer.parseInt(page), Integer.parseInt(length), query);
         return queryList;
     }
+
+    @Override
+    public List<ArticleListVO> queryListByCategory(String page, String length, String category) {
+        List<ArticleListVO> queryListByCategory = articleMapper.selectByCategory(Integer.parseInt(page), Integer.parseInt(length), category);
+        return queryListByCategory;
+    }
 }

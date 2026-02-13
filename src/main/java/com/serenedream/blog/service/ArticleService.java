@@ -13,4 +13,6 @@ public interface ArticleService {
     List<ArticleListVO> list(String page, String length);
 
     List<ArticleListVO> queryList(String page, String length, String query);
+
+    List<ArticleListVO> queryListByCategory(String page, String length, String category);
 }

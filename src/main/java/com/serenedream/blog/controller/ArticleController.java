@@ -46,4 +46,12 @@ public class ArticleController {
         List<ArticleListVO> queryList = articleService.queryList(page, length, query);
         return Result.success(queryList, "列表显示");
     }
+
+    @GetMapping("search-category")
+    public Result<List<ArticleListVO>> queryListByCategory(@RequestParam("page") String page,
+                                                         @RequestParam("len") String length,
+                                                         @RequestParam("category") String category) {
+        List<ArticleListVO> queryListByCategory = articleService.queryListByCategory(page, length, category);
+        return Result.success(queryListByCategory, "列表显示");
+    }
 }
