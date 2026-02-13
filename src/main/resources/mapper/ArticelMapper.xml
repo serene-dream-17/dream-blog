@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.serenedream.blog.mapper.ArticleMapper">
+
+    <!-- ========== 1. 基础结果映射 ========== -->
+    <resultMap id="BaseResultMap" type="com.serenedream.blog.entity.Article">
+        <id property="id" column="id"/>
+        <result property="articleNo" column="article_no"/>
+        <result property="userNo" column="user_no"/>
+        <result property="categoryId" column="category_id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="summary" column="summary"/>
+        <result property="coverImage" column="cover_image"/>
+        <result property="status" column="status"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="gmtModified" column="gmt_modified"/>
+        <result property="gmtPublish" column="gmt_publish"/>
+        <result property="viewCount" column="view_count"/>
+        <result property="likeCount" column="like_count"/>
+        <result property="commentCount" column="comment_count"/>
+        <result property="favoriteCount" column="favorite_count"/>
+        <result property="keywords" column="keywords"/>
+    </resultMap>
+
+    <resultMap id="ListResultMap" type="com.serenedream.blog.vo.ArticleListVO">
+        <result property="name" column="name"/>
+    </resultMap>
+
+    <select id="list" parameterType="String" resultType="com.serenedream.blog.vo.ArticleListVO">
+        select u.name                                as author_name,
+               u.avatar_url                          as auth_avatar,
+               a.article_no                          as article_no,
+               a.title                               as title,
+               a.summary                             as summary,
+               a.content                             as content,
+               (select c.category_name
+                from blog_dream.article a,
+                     blog_dream.category c
+                where c.category_no = a.category_id) as category_name,
+               a.cover_image                         as cover_image,
+               a.gmt_publish                         as gmt_public,
+               a.view_count                          as view_count,
+               a.like_count                          as like_count,
+               a.comment_count                       as comment_count
+        from blog_dream.article a
+                 inner join blog_dream.user u
+        where a.user_no = u.user_no
+        limit #{page}, #{len};
+    </select>
+</mapper>
