@@ -21,7 +21,7 @@ public class ArticleServiceImpl implements ArticleService {
 
     @Override
     public List<ArticleListVO> list(String page, String length) {
-        List<ArticleListVO> list = articleMapper.list(page, length);
+        List<ArticleListVO> list = articleMapper.list(Integer.parseInt(page), Integer.parseInt(length));
         return list;
     }
 }

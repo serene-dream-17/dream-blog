@@ -11,5 +11,5 @@ import java.util.List;
  * @Explanation: 文章相关的 Mapper
  */
 public interface ArticleMapper {
-    List<ArticleListVO> list(@Param("page") String page, @Param("len") String length);
+    List<ArticleListVO> list(@Param("page") int page, @Param("len") int length);
 }
