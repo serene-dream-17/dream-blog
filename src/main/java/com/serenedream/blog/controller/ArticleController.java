@@ -34,13 +34,15 @@ public class ArticleController {
 
     /**
      *
-     * @param page 查找第几页的文章
+     * @param page   查找第几页的文章
      * @param length 一页中会存储多少篇文章
-     * @param query 通过 title/summery/content 进行模糊查询
+     * @param query  通过 title/summery/content 进行模糊查询
      * @return 返回文章数据
      */
     @GetMapping("search")
-    public Result<List<ArticleListVO>> queryList(@RequestParam("page") String page, @RequestParam("len") String length, @RequestParam("q") String query) {
+    public Result<List<ArticleListVO>> queryList(@RequestParam("page") String page,
+                                                 @RequestParam("len") String length,
+                                                 @RequestParam("q") String query) {
         List<ArticleListVO> queryList = articleService.queryList(page, length, query);
         return Result.success(queryList, "列表显示");
     }
