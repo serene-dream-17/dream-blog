@@ -35,16 +35,22 @@
 
     <insert id="insert" parameterType="com.serenedream.blog.entity.User" useGeneratedKeys="true" keyProperty="id">
         INSERT INTO user
-        (
-        user_no, name, sex, username, email, password, introduction, birthday,
-        avatar_url, status, is_deleted, gmt_create, gmt_modified
-        )
-        VALUES
-        (
-        #{userNo}, #{name}, #{sex}, #{username}, #{email}, #{password},
-        #{introduction}, #{birthday}, #{avatarUrl}, #{status}, #{isDeleted},
-        NOW(), NOW()
-        )
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            user_no, name, username, email, password,
+            <if test="user.introduction != null">introduction,</if>
+            <if test="user.birthday != null">birthday,</if>
+            <if test="user.avatarUrl != null">avatar_url,</if>
+            `status`, sex, is_deleted, gmt_create, gmt_modified
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            #{user.userNo}, #{user.name}, #{user.username}, #{user.email}, #{user.password},
+            <if test="user.introduction != null">#{user.introduction},</if>
+            <if test="user.birthday != null">#{user.birthday},</if>
+            <if test="user.avatarUrl != null">#{user.avatarUrl},</if>
+            COALESCE(#{user.status}, 1),
+            COALESCE(#{user.sex}, 'U'),
+            COALESCE(#{user.isDeleted}, 0), NOW(), NOW()
+        </trim>
     </insert>
 
 </mapper>

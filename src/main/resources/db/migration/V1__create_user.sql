@@ -4,7 +4,7 @@ CREATE TABLE user
     id              bigint unsigned  NOT NULL AUTO_INCREMENT COMMENT '主键ID',
     user_no         varchar(32)      NOT NULL COMMENT '用户唯一编号(对外)',
     -- 2. 基本信息
-    `name`          varchar(10)      NOT NULL COMMENT '用户昵称',
+    `name`          varchar(30)      NOT NULL COMMENT '用户昵称',
     sex             varchar(1)       NOT NULL DEFAULT 'U' COMMENT '性别 (M:男, F:女, U:未知)',
     username        varchar(20)      NOT NULL COMMENT '用户登录账号',
     email           varchar(30)      NOT NULL COMMENT '用户邮箱',
