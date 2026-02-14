@@ -1,3 +1,4 @@
+/*
 package com.serenedream.blog.filter;
 
 import com.serenedream.blog.util.JwtUtil;
@@ -10,11 +11,13 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
+*/
 /**
  * @author: Serene Dream
  * @DateTime: 2026/2/14 : 10:40
  * @Explanation:
- */
+ *//*
+
 @Component
 public class JwtRequestFilter implements GlobalFilter, Ordered {
     @Autowired
@@ -70,3 +73,4 @@ public class JwtRequestFilter implements GlobalFilter, Ordered {
         return 0;
     }
 }
+*/
