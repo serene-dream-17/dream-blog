@@ -32,6 +32,11 @@ public class AuthController {
     @PostMapping("login")
     public Result<LoginVO> login(@RequestBody LoginDTO loginDTO) {
         LoginVO vo = authService.login(loginDTO);
+
+        if (vo == null) {
+            return Result.error(null, "用户不存在");
+        }
+
         String token = jwtUtil.generateToken(vo.getUserNo(), vo.getUsername(), vo.getEmail());
         vo.setToken(token);
         return Result.success(vo,"登录成功");
