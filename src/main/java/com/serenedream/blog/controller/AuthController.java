@@ -4,9 +4,12 @@ import com.serenedream.blog.common.Result;
 import com.serenedream.blog.dto.LoginDTO;
 import com.serenedream.blog.dto.RegisterDTO;
 import com.serenedream.blog.service.AuthService;
+import com.serenedream.blog.util.JwtUtil;
 import com.serenedream.blog.vo.LoginVO;
 import com.serenedream.blog.vo.RegisterVO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -18,6 +21,9 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class AuthController {
     @Autowired
+    private JwtUtil jwtUtil;
+
+    @Autowired
     AuthService authService;
     /**
      * 用户登录
@@ -28,6 +34,8 @@ public class AuthController {
     @PostMapping("login")
     public Result<LoginVO> login(@RequestBody LoginDTO loginDTO) {
         LoginVO vo = authService.login(loginDTO);
+        String token = jwtUtil.generateToken(vo.getUserNo(), vo.getUsername(), vo.getEmail());
+        vo.setToken(token);
         return Result.success(vo,"登录成功");
     }
 
