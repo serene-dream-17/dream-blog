@@ -22,9 +22,9 @@ public class UserMvcConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .excludePathPatterns(
                         "/test",
-                        "/register",
-                        "/send-code",
-                        "/login"
+                        "/auth/register",
+                        "/auth/send-code",
+                        "/auth/login"
                 );
     }
 }

@@ -28,6 +28,11 @@ public class UserInterceptor implements HandlerInterceptor {
             }
         }
 
+        // token无效，返回401
+        response.setStatus(401);
+        response.setContentType("application/json;charset=UTF-8");
+        response.getWriter().write("{\"code\":401,\"message\":\"未登录\"}");
+
         return jwtUtil.validate(token);
     }
 }
