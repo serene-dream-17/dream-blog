@@ -10,6 +10,8 @@ import com.serenedream.blog.vo.RegisterVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Objects;
+
 /**
  * @author: Serene Dream
  * @DateTime: 2026/2/12 : 18:13
@@ -51,6 +53,12 @@ public class AuthController {
     @PostMapping("register")
     public Result<RegisterVO> register(@RequestBody RegisterDTO registerDTO) {
         RegisterVO register = authService.register(registerDTO);
+        if (register == null) {
+            return Result.error(null, "注册信息中存在错误");
+        }
+
+        String token = jwtUtil.generateToken(register.getUserNo(), register.getUsername(), register.getEmail());
+        register.setToken(token);
         return Result.success(register, "注册成功");
     }
 }

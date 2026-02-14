@@ -1,5 +1,6 @@
 package com.serenedream.blog.service.impl;
 
+import cn.hutool.core.util.IdUtil;
 import com.serenedream.blog.dto.LoginDTO;
 import com.serenedream.blog.dto.RegisterDTO;
 import com.serenedream.blog.entity.User;
@@ -35,6 +36,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public RegisterVO register(RegisterDTO register) {
         User user = new User();
+        user.setUserNo(IdUtil.objectId() + IdUtil.fastSimpleUUID().substring(0, 8));
         user.setName(register.getName());
         user.setSex(register.getSex());
         user.setUsername(register.getUsername());
@@ -45,6 +47,13 @@ public class AuthServiceImpl implements AuthService {
         user.setBirthday(register.getBirthday());
 
         int insert = userMapper.insert(user);
-        return null;
+
+        RegisterVO vo = new RegisterVO();
+        if (insert > 0) {
+            vo.setUsername(register.getUsername());
+            return vo;
+        }
+
+        return vo;
     }
 }
