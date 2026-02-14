@@ -1,16 +1,16 @@
 package com.serenedream.blog.util;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.security.Keys;
+import cn.hutool.core.date.DateField;
+import cn.hutool.core.date.DateTime;
+import cn.hutool.json.JSONObject;
+import cn.hutool.jwt.JWT;
+import cn.hutool.jwt.JWTPayload;
+import cn.hutool.jwt.JWTUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.security.Key;
-import java.util.Date;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 
 /**
  * @author: Serene Dream
@@ -20,58 +20,45 @@ import java.util.function.Function;
 @Component
 public class JwtUtil {
     @Value("${jwt.secret}")
-    private String secret;
+    private String key;
     @Value("${jwt.expiration}")
-    private String expiration;
-
-    private Key getSigningKey() {
-        return Keys.hmacShaKeyFor(secret.getBytes());
-    }
+    private int expiration;
 
     // 生成Token
-    public String generateToken(String username, Map<String, Object> claims) {
-        return Jwts.builder()
-                .setClaims(claims)
-                .setSubject(username)
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + expiration))
-                .signWith(getSigningKey(), SignatureAlgorithm.HS256)
-                .compact();
+    public String generateToken(String userNo, String username, String email) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("userNO", userNo);
+        payload.put("username", username);
+        payload.put("email", email);
+
+        DateTime now = DateTime.now();
+        DateTime expire = now.offsetNew(DateField.MONTH, expiration);
+
+        payload.put(JWTPayload.ISSUED_AT, now);
+        payload.put(JWTPayload.NOT_BEFORE, now);
+        payload.put(JWTPayload.EXPIRES_AT, expire);
+
+        String token = JWTUtil.createToken(payload, key.getBytes());
+
+        return token;
     }
 
-    // 从Token中获取用户名
-    public String getUsernameFromToken(String token) {
-        return getClaimFromToken(token, Claims::getSubject);
+    // 校验 token
+    public boolean validate(String token) {
+        JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
+        boolean validate = jwt.validate(0);
+        return validate;
     }
 
-    // 从Token中获取过期时间
-    public Date getExpirationDateFromToken(String token) {
-        return getClaimFromToken(token, Claims::getExpiration);
-    }
+    public JSONObject getJSONObject(String token) {
+        JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
+        JSONObject payloads = jwt.getPayloads();
 
-    // 从Token中获取特定声明
-    public <T> T getClaimFromToken(String token, Function<Claims, T> claimsResolver) {
-        final Claims claims = getAllClaimsFromToken(token);
-        return claimsResolver.apply(claims);
-    }
+        // 返回给前端之前，删除额外增加的几个时间值
+        payloads.remove(JWTPayload.ISSUED_AT);
+        payloads.remove(JWTPayload.NOT_BEFORE);
+        payloads.remove(JWTPayload.EXPIRES_AT);
 
-    private Claims getAllClaimsFromToken(String token) {
-        return Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody();
-    }
-
-    // 验证Token是否过期
-    private Boolean isTokenExpired(String token) {
-        final Date expiration = getExpirationDateFromToken(token);
-        return expiration.before(new Date());
-    }
-
-    // 验证Token
-    public Boolean validateToken(String token, String username) {
-        final String tokenUsername = getUsernameFromToken(token);
-        return (tokenUsername.equals(username) && !isTokenExpired(token));
+        return payloads;
     }
 }
