@@ -25,6 +25,7 @@ public class AuthController {
 
     @Autowired
     AuthService authService;
+
     /**
      * 用户登录
      *
@@ -41,7 +42,7 @@ public class AuthController {
 
         String token = jwtUtil.generateToken(vo.getUserNo(), vo.getUsername(), vo.getEmail());
         vo.setToken(token);
-        return Result.success(vo,"登录成功");
+        return Result.success(vo, "登录成功");
     }
 
     /**
@@ -60,5 +61,17 @@ public class AuthController {
         String token = jwtUtil.generateToken(register.getUserNo(), register.getUsername(), register.getEmail());
         register.setToken(token);
         return Result.success(register, "注册成功");
+    }
+
+    /**
+     * 退出登录
+     *
+     * @return
+     */
+    @PostMapping("logout")
+    public Result<Void> logout() {
+        // 如果有 Redis，可以在这里将当前 Token 加入黑名单
+        // 如果是纯 JWT，前端直接丢弃 Token 即可，后端返回成功
+        return Result.success(null, "退出成功");
     }
 }
