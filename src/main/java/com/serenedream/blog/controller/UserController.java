@@ -5,9 +5,7 @@ import com.serenedream.blog.service.UserService;
 import com.serenedream.blog.util.JwtUtil;
 import com.serenedream.blog.vo.UserVO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author: Serene Dream
@@ -24,7 +22,7 @@ public class UserController {
     UserService userService;
 
     @GetMapping("getCurrentUser")
-    public Result<UserVO> getCurrentUser(String token) {
+    public Result<UserVO> getCurrentUser(@PathVariable("token") String token) {
         boolean validate = jwtUtil.validate(token);
         if (validate) {
             String usernameByToken = jwtUtil.getUsernameByToken(token);
@@ -34,4 +32,5 @@ public class UserController {
             return Result.error(null, "token 校验未通过");
         }
     }
+
 }
