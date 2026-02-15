@@ -27,7 +27,8 @@ public class ArticleController {
      * @return 返回文章数据
      */
     @GetMapping("list")
-    public Result<List<ArticleListVO>> list(@RequestParam("page") int page, @RequestParam("len") int length) {
+    public Result<List<ArticleListVO>> list(@RequestParam(value = "page", defaultValue = "0") int page,
+                                            @RequestParam(value = "len", defaultValue = "10") int length) {
         List<ArticleListVO> list = articleService.list(page, length);
         return Result.success(list, "列表显示");
     }
@@ -40,16 +41,16 @@ public class ArticleController {
      * @return 返回文章数据
      */
     @GetMapping("search")
-    public Result<List<ArticleListVO>> queryList(@RequestParam("page") int page,
-                                                 @RequestParam("len") int length,
+    public Result<List<ArticleListVO>> queryList(@RequestParam(value = "page", defaultValue = "0") int page,
+                                                 @RequestParam(value = "len", defaultValue = "10") int length,
                                                  @RequestParam("q") String query) {
         List<ArticleListVO> queryList = articleService.queryList(page, length, query);
         return Result.success(queryList, "列表显示");
     }
 
     @GetMapping("search-category")
-    public Result<List<ArticleListVO>> queryListByCategory(@RequestParam("page") int page,
-                                                           @RequestParam("len") int length,
+    public Result<List<ArticleListVO>> queryListByCategory(@RequestParam(value = "page", defaultValue = "0") int page,
+                                                           @RequestParam(value = "len", defaultValue = "10") int length,
                                                            @RequestParam("category") String category) {
         List<ArticleListVO> queryListByCategory = articleService.queryListByCategory(page, length, category);
         return Result.success(queryListByCategory, "列表显示");
