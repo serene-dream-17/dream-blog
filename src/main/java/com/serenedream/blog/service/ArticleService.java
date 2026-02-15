@@ -10,9 +10,9 @@ import java.util.List;
  * @Explanation: 文章相关的 Service
  */
 public interface ArticleService {
-    List<ArticleListVO> list(String page, String length);
+    List<ArticleListVO> list(int page, int length);
 
-    List<ArticleListVO> queryList(String page, String length, String query);
+    List<ArticleListVO> queryList(int page, int length, String query);
 
-    List<ArticleListVO> queryListByCategory(String page, String length, String category);
+    List<ArticleListVO> queryListByCategory(int page, int length, String category);
 }
