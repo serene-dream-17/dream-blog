@@ -91,4 +91,18 @@ public class JwtUtil {
         // 调用之前的生成方法，产生一个过期时间刷新的新 Token
         return generateToken(userNo, username, email);
     }
+
+    public String getUsernameByToken(String token) {
+        // 先解析旧 Token (这里注意：刷新时通常允许旧 Token 刚过期不久)
+        JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
+
+        // 校验签名（不管有没有过期，签名必须得对）
+        if (!jwt.verify()) {
+            return null;
+        }
+
+        JSONObject payloads = jwt.getPayloads();
+
+        return payloads.getStr("username");
+    }
 }
