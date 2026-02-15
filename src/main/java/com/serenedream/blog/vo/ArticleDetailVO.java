@@ -32,7 +32,7 @@ public class ArticleDetailVO {
 
     // 分类信息
     // 分类ID
-    private Long categoryId;
+    private String categoryNo;
     // 分类名称
     private String categoryName;
 
