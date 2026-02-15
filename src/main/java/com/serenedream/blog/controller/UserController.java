@@ -1,6 +1,7 @@
 package com.serenedream.blog.controller;
 
 import com.serenedream.blog.common.Result;
+import com.serenedream.blog.dto.UpdatePasswordDTO;
 import com.serenedream.blog.dto.UserUpdateProfileDTO;
 import com.serenedream.blog.service.UserService;
 import com.serenedream.blog.util.JwtUtil;
@@ -44,4 +45,16 @@ public class UserController {
             return Result.error(null, "token 校验未通过");
         }
     }
+
+    @PostMapping("updatePassword")
+    public Result<Integer> updatePassword(@RequestBody UpdatePasswordDTO updatePasswordDTO) {
+        boolean validate = jwtUtil.validate(updatePasswordDTO.getToken());
+        if (validate) {
+            int vo = userService.updatePassword(updatePasswordDTO, jwtUtil.getUsernameByToken(updatePasswordDTO.getToken()));
+            return Result.success(vo, "密码更改成功");
+        } else {
+            return Result.error(null, "token 校验未通过");
+        }
+    }
+
 }

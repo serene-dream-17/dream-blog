@@ -1,6 +1,7 @@
 package com.serenedream.blog.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.serenedream.blog.dto.UpdatePasswordDTO;
 import com.serenedream.blog.dto.UserUpdateProfileDTO;
 import com.serenedream.blog.entity.User;
 import com.serenedream.blog.mapper.UserMapper;
@@ -51,5 +52,14 @@ public class UserServiceImpl implements UserService {
         } else {
             return null;
         }
+    }
+
+    @Override
+    public int updatePassword(UpdatePasswordDTO updatePasswordDTO, String username) {
+        if (userMapper.selectByUsername(username) == null) {
+            return 0;
+        }
+
+        return userMapper.updatePassword(username, updatePasswordDTO.getPassword());
     }
 }

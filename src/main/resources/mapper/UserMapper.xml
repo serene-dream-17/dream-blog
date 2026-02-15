@@ -76,4 +76,8 @@
         WHERE username = #{user.username}
         <!-- 或者使用 WHERE user_no = #{userNo} -->
     </update>
+
+    <update id="updatePassword">
+        UPDATE user set password = #{password} WHERE username = #{username}
+    </update>
 </mapper>
