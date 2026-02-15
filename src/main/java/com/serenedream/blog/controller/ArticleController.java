@@ -3,6 +3,7 @@ package com.serenedream.blog.controller;
 import com.serenedream.blog.common.Result;
 import com.serenedream.blog.service.ArticleService;
 import com.serenedream.blog.vo.ArticleListVO;
+import com.serenedream.blog.vo.PageListVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,10 +28,15 @@ public class ArticleController {
      * @return 返回文章数据
      */
     @GetMapping("list")
-    public Result<List<ArticleListVO>> list(@RequestParam(value = "page", defaultValue = "0") int page,
-                                            @RequestParam(value = "len", defaultValue = "10") int length) {
+    public Result<PageListVO<ArticleListVO>> list(@RequestParam(value = "page", defaultValue = "0") int page,
+                                   @RequestParam(value = "len", defaultValue = "10") int length) {
         List<ArticleListVO> list = articleService.list(page, length);
-        return Result.success(list, "列表显示");
+
+        PageListVO<ArticleListVO> pageListVO = new PageListVO<>();
+        pageListVO.setTotal(list.size());
+        pageListVO.setList(list);
+
+        return Result.success(pageListVO, "列表显示");
     }
 
     /**
@@ -41,18 +47,28 @@ public class ArticleController {
      * @return 返回文章数据
      */
     @GetMapping("search")
-    public Result<List<ArticleListVO>> queryList(@RequestParam(value = "page", defaultValue = "0") int page,
+    public Result<PageListVO<ArticleListVO>> queryList(@RequestParam(value = "page", defaultValue = "0") int page,
                                                  @RequestParam(value = "len", defaultValue = "10") int length,
                                                  @RequestParam("q") String query) {
         List<ArticleListVO> queryList = articleService.queryList(page, length, query);
-        return Result.success(queryList, "列表显示");
+
+        PageListVO<ArticleListVO> pageListVO = new PageListVO<>();
+        pageListVO.setTotal(queryList.size());
+        pageListVO.setList(queryList);
+
+        return Result.success(pageListVO, "列表显示");
     }
 
     @GetMapping("search-category")
-    public Result<List<ArticleListVO>> queryListByCategory(@RequestParam(value = "page", defaultValue = "0") int page,
+    public Result<PageListVO<ArticleListVO>> queryListByCategory(@RequestParam(value = "page", defaultValue = "0") int page,
                                                            @RequestParam(value = "len", defaultValue = "10") int length,
                                                            @RequestParam("category") String category) {
         List<ArticleListVO> queryListByCategory = articleService.queryListByCategory(page, length, category);
-        return Result.success(queryListByCategory, "列表显示");
+
+        PageListVO<ArticleListVO> pageListVO = new PageListVO<>();
+        pageListVO.setTotal(queryListByCategory.size());
+        pageListVO.setList(queryListByCategory);
+
+        return Result.success(pageListVO, "列表显示");
     }
 }
