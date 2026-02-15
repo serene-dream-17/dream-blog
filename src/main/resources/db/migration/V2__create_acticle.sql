@@ -4,7 +4,7 @@ CREATE TABLE article
     id             bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键ID',
     article_no     varchar(32)  NOT NULL COMMENT '文章唯一编号（对外）',
     user_no        varchar(32)  NOT NULL COMMENT '作者用户编号',
-    category_id    bigint unsigned DEFAULT NULL COMMENT '分类ID',
+    category_no    bigint unsigned DEFAULT NULL COMMENT '分类编号',
 
     -- 2. 文章内容
     title          varchar(200) NOT NULL COMMENT '文章标题',
@@ -32,7 +32,7 @@ CREATE TABLE article
     PRIMARY KEY (id),
     UNIQUE KEY uk_article_no (article_no),
     KEY            idx_user_no (user_no),
-    KEY            idx_category_id (category_id),
+    KEY            idx_category_id (category_no),
     KEY            idx_status_publish (status, gmt_publish),
     KEY            idx_gmt_create (gmt_create),
     KEY            idx_view_count (view_count) -- 热门文章排序用
