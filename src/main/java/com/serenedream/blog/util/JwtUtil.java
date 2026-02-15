@@ -61,4 +61,28 @@ public class JwtUtil {
 
         return payloads;
     }
+
+    /**
+     * 2. 刷新 Token (你的 refreshToken 方法)
+     * 逻辑：解析旧 Token -> 拿到用户信息 -> 重新生成一个新的 Token
+     */
+    public String refreshToken(String oldToken) {
+        // 先解析旧 Token (这里注意：刷新时通常允许旧 Token 刚过期不久)
+        JWT jwt = JWTUtil.parseToken(oldToken).setKey(key.getBytes());
+
+        // 校验签名（不管有没有过期，签名必须得对）
+        if (!jwt.verify()) {
+            return null;
+        }
+
+        JSONObject payloads = jwt.getPayloads();
+
+        // 从旧 Payload 中提取信息
+        String userNo = payloads.getStr("userNo");
+        String username = payloads.getStr("username");
+        String email = payloads.getStr("email");
+
+        // 调用之前的生成方法，产生一个过期时间刷新的新 Token
+        return generateToken(userNo, username, email);
+    }
 }
