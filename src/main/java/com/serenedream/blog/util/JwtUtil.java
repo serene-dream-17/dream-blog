@@ -45,9 +45,15 @@ public class JwtUtil {
 
     // 校验 token
     public boolean validate(String token) {
-        JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
-        boolean validate = jwt.validate(0);
-        return validate;
+        try {
+            JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
+            // 1. verify() 校验签名（验证密钥是否正确）
+            // 2. validate(0) 校验时间（验证是否过期）
+            return jwt.verify() && jwt.validate(0);
+        } catch (Exception e) {
+            // 解析异常或校验失败
+            return false;
+        }
     }
 
     public JSONObject getJSONObject(String token) {
