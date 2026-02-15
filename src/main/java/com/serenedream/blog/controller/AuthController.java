@@ -76,7 +76,7 @@ public class AuthController {
     }
 
     @GetMapping("refreshToken")
-    public Result<String> refreshToken(@PathVariable("token") String to) {
+    public Result<String> refreshToken(@RequestParam("token") String to) {
         String token = jwtUtil.refreshToken(to);
         return Result.success(token, "令牌刷新成功");
     }

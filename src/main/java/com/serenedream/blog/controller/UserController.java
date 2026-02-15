@@ -24,7 +24,7 @@ public class UserController {
     UserService userService;
 
     @GetMapping("getCurrentUser")
-    public Result<UserVO> getCurrentUser(@PathVariable("token") String token) {
+    public Result<UserVO> getCurrentUser(@RequestParam("token") String token) {
         boolean validate = jwtUtil.validate(token);
         if (validate) {
             String usernameByToken = jwtUtil.getUsernameByToken(token);
