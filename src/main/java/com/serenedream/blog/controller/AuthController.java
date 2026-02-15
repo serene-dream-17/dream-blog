@@ -74,4 +74,10 @@ public class AuthController {
         // 如果是纯 JWT，前端直接丢弃 Token 即可，后端返回成功
         return Result.success(null, "退出成功");
     }
+
+    @GetMapping("refreshToken")
+    public Result<String> refreshToken(@PathVariable("to") String to) {
+        String token = jwtUtil.refreshToken(to);
+        return Result.success(token, "令牌刷新成功");
+    }
 }
