@@ -23,4 +23,7 @@ public interface UserMapper {
     User selectByUsername(@Param("username") String username);
 
     int insert(@Param("user") User user);
+
+    int updateProfile(User user);
+    int updateProfile(@Param("user") User user);
 }

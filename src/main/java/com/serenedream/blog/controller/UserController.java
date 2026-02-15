@@ -1,6 +1,7 @@
 package com.serenedream.blog.controller;
 
 import com.serenedream.blog.common.Result;
+import com.serenedream.blog.dto.UserUpdateProfileDTO;
 import com.serenedream.blog.service.UserService;
 import com.serenedream.blog.util.JwtUtil;
 import com.serenedream.blog.vo.UserVO;
@@ -33,4 +34,14 @@ public class UserController {
         }
     }
 
+    @PostMapping("updateProfile")
+    public Result<UserVO> updateProfile(@RequestBody UserUpdateProfileDTO userDTO) {
+        boolean validate = jwtUtil.validate(userDTO.getToken());
+        if (validate) {
+            UserVO vo = userService.updateProfile(userDTO, jwtUtil.getUsernameByToken(userDTO.getToken()));
+            return Result.success(vo, "用户信息更新成功");
+        } else {
+            return Result.error(null, "token 校验未通过");
+        }
+    }
 }

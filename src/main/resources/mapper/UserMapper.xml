@@ -53,4 +53,27 @@
         </trim>
     </insert>
 
+    <update id="updateProfile" parameterType="com.serenedream.blog.entity.User">
+        UPDATE user
+        <set>
+            <!-- 使用 if 标签判断，只有不为空时才拼接 SQL -->
+            <if test="name != null and name != ''">
+                `name` = #{name},
+            </if>
+            COALESCE(#{user.sex}, 'U'),
+            <if test="introduction != null">
+                introduction = #{introduction},
+            </if>
+            <if test="birthday != null">
+                birthday = #{birthday},
+            </if>
+            <if test="avatarUrl != null and avatarUrl != ''">
+                avatar_url = #{avatarUrl},
+            </if>
+
+            gmt_modified = NOW()
+        </set>
+        WHERE username = #{user.username}
+        <!-- 或者使用 WHERE user_no = #{userNo} -->
+    </update>
 </mapper>

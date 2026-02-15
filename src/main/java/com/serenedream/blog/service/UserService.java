@@ -1,5 +1,6 @@
 package com.serenedream.blog.service;
 
+import com.serenedream.blog.dto.UserUpdateProfileDTO;
 import com.serenedream.blog.vo.UserVO;
 
 /**
@@ -10,4 +11,6 @@ import com.serenedream.blog.vo.UserVO;
 public interface UserService {
 
     UserVO getUserByUsername(String username);
+
+    UserVO updateProfile(UserUpdateProfileDTO userDTO, String username);
 }

@@ -1,6 +1,7 @@
 package com.serenedream.blog.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import com.serenedream.blog.dto.UserUpdateProfileDTO;
 import com.serenedream.blog.entity.User;
 import com.serenedream.blog.mapper.UserMapper;
 import com.serenedream.blog.service.UserService;
@@ -32,5 +33,23 @@ public class UserServiceImpl implements UserService {
         UserVO vo = BeanUtil.copyProperties(user, UserVO.class);
 
         return vo;
+    }
+
+    @Override
+    public UserVO updateProfile(UserUpdateProfileDTO userDTO, String username) {
+        if (userMapper.selectByUsername(username) == null) {
+            return null;
+        }
+
+        User user = BeanUtil.copyProperties(userDTO, User.class);
+        user.setUsername(username);
+
+        int flag = userMapper.updateProfile(user);
+
+        if (flag > 0) {
+            return BeanUtil.copyProperties(userMapper.selectByUsername(username), UserVO.class);
+        } else {
+            return null;
+        }
     }
 }
