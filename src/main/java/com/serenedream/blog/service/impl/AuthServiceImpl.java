@@ -1,5 +1,6 @@
 package com.serenedream.blog.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.IdUtil;
 import com.serenedream.blog.dto.LoginDTO;
 import com.serenedream.blog.dto.RegisterDTO;
@@ -24,31 +25,17 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginVO login(LoginDTO login) {
         User user = userMapper.selectByUsername(login.getUsername());
-        LoginVO vo = new LoginVO();
-        vo.setUserNo(user.getUserNo());
-        vo.setName(user.getName());
-        vo.setUsername(user.getUsername());
-        vo.setEmail(user.getEmail());
-        vo.setAvatarUrl(user.getAvatarUrl());
+        LoginVO vo = BeanUtil.copyProperties(user, LoginVO.class);
         return vo;
     }
 
     @Override
     public RegisterVO register(RegisterDTO register) {
-        User user = new User();
-        user.setUserNo(IdUtil.objectId() + IdUtil.fastSimpleUUID().substring(0, 8));
-        user.setName(register.getName());
-        user.setSex(register.getSex());
-        user.setUsername(register.getUsername());
-        user.setEmail(register.getEmail());
-        user.setPassword(register.getPassword());
-        user.setIntroduction(register.getIntroduction());
-        user.setAvatarUrl(register.getAvatarUrl());
-        user.setBirthday(register.getBirthday());
+        User user = BeanUtil.copyProperties(register, User.class);
 
         int insert = userMapper.insert(user);
 
-        RegisterVO vo = new RegisterVO();
+        RegisterVO vo = BeanUtil.copyProperties(register, RegisterVO.class);
         if (insert > 0) {
             vo.setUsername(register.getUsername());
             return vo;
