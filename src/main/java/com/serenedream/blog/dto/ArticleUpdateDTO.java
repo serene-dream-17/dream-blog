@@ -18,4 +18,5 @@ public class ArticleUpdateDTO {
     private Long categoryId;
     private String keywords;
     private Integer status;
+    private String userToken;
 }
