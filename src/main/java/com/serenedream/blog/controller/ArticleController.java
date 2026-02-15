@@ -1,9 +1,16 @@
 package com.serenedream.blog.controller;
 
 import com.serenedream.blog.common.Result;
+import com.serenedream.blog.dto.ArticleDeleteDTO;
+import com.serenedream.blog.dto.ArticlePublishDTO;
+import com.serenedream.blog.dto.ArticleUpdateDTO;
 import com.serenedream.blog.service.ArticleService;
+import com.serenedream.blog.service.UserService;
+import com.serenedream.blog.util.JwtUtil;
+import com.serenedream.blog.vo.ArticleDetailVO;
 import com.serenedream.blog.vo.ArticleListVO;
 import com.serenedream.blog.vo.PageListVO;
+import com.serenedream.blog.vo.UserVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +26,12 @@ import java.util.List;
 public class ArticleController {
     @Autowired
     ArticleService articleService;
+
+    @Autowired
+    UserService userService;
+
+    @Autowired
+    JwtUtil jwtUtil;
 
     /**
      * 根据页和每页的数量显示文章列表
@@ -70,5 +83,74 @@ public class ArticleController {
         pageListVO.setList(queryListByCategory);
 
         return Result.success(pageListVO, "列表显示");
+    }
+
+    /**
+     * 根据ID获取文章详情
+     */
+    @GetMapping("detail/{article_no}")
+    public Result<ArticleDetailVO> getDetail(@PathVariable("article_no") String articleNo) {
+        ArticleDetailVO detail = articleService.getDetail(articleNo);
+        if (detail == null) {
+            Result.error(null, "无法找到");
+        }
+        return Result.success(detail, "查询成功");
+    }
+
+    /**
+     * 发布文章
+     */
+    @PostMapping("publish")
+    public Result<Void> articlePublish(@RequestBody ArticlePublishDTO articleDTO) {
+        boolean validate = jwtUtil.validate(articleDTO.getUserToken());
+        if (!validate){
+            return Result.error(null, "token 已过期");
+        }
+
+        int articlePublish = articleService.articlePublish(articleDTO);
+        if (articlePublish > 0) {
+            return Result.success(null, "发布成功");
+        } else {
+            return Result.error(null, "发布失败");
+        }
+
+    }
+
+    /**
+     * 修改文章
+     */
+    @PutMapping("update")
+    public Result<Void> articleUpdate(@RequestBody ArticleUpdateDTO articleDTO) {
+        boolean validate = jwtUtil.validate(articleDTO.getUserToken());
+        if (!validate){
+            return Result.error(null, "token 已过期");
+        }
+
+        int articleUpdate = articleService.articleUpdate(articleDTO);
+        if (articleUpdate > 0) {
+            return Result.success(null, "更新成功");
+        } else {
+            return Result.error(null, "更新失败");
+        }
+    }
+
+    /**
+     * 删除文章
+     */
+    @DeleteMapping("delete")
+    public Result<Void> articleDelete(@RequestBody ArticleDeleteDTO articleDeleteDTO) {
+        boolean validate = jwtUtil.validate(articleDeleteDTO.getUserToken());
+        if (!validate){
+            return Result.error(null, "token 已过期");
+        }
+
+        UserVO user = userService.getUserByUsername(jwtUtil.getUsernameByToken(articleDeleteDTO.getUserToken()));
+
+        int articleDelete = articleService.articleDelete(articleDeleteDTO.getArticleNo(), user.getUserNo());
+        if (articleDelete > 0) {
+            return Result.success(null, "删除成功");
+        } else {
+            return Result.error(null, "删除失败");
+        }
     }
 }

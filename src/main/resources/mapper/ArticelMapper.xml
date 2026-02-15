@@ -99,4 +99,118 @@
         ORDER BY a.gmt_publish DESC
         LIMIT #{page}, #{len}
     </select>
+
+    <select id="getDetail" resultType="com.serenedream.blog.vo.ArticleDetailVO">
+        SELECT a.article_no     AS articleNo,
+               a.title          AS title,
+               a.content        AS content,
+               a.summary        AS summary,
+               a.cover_image    AS coverImage,
+               u.user_no        AS authorNo,
+               u.name           AS authorName,
+               u.avatar_url     AS authorAvatar,
+               c.category_no    AS categoryNo,
+               c.category_name  AS categoryName,
+               a.view_count     AS viewCount,
+               a.like_count     AS likeCount,
+               a.comment_count  AS commentCount,
+               a.favorite_count AS favoriteCount,
+               a.gmt_create     AS gmtPublish,
+               a.keywords       AS keywords
+        FROM article a
+                 LEFT JOIN user u ON a.user_no = u.user_no
+                 LEFT JOIN category c ON a.category_no = c.category_no
+        WHERE a.article_no = #{articleNo}
+          AND a.is_deleted = 0
+    </select>
+
+    <!-- 2. 发布文章 -->
+    <!-- 注意：这里的字段名需要对应你的 ArticlePublishDTO 中的属性 -->
+    <!-- 发布文章 -->
+    <insert id="articlePublish" parameterType="com.serenedream.blog.entity.Article"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO article (
+        article_no,    <!-- 补充：对外文章编号 -->
+        title,
+        content,
+        summary,
+        category_no,   <!-- 完善：对应 category 表的 category_no -->
+        user_no,       <!-- 完善：对应 user 表的 user_no -->
+        cover_image,   <!-- 补充：封面图 -->
+        keywords,      <!-- 补充：关键词 -->
+        view_count,
+        like_count,
+        comment_count,
+        favorite_count,
+        is_deleted,
+        gmt_create,
+        gmt_modified
+        )
+        VALUES (
+        #{articleNo},
+        #{title},
+        #{content},
+        #{summary},
+        #{categoryNo}, <!-- 对应 DTO 或 Entity 中的字段 -->
+        #{authorNo},
+        #{coverImage},
+        #{keywords},
+        0,             <!-- 初始化浏览量 -->
+        0,             <!-- 初始化点赞量 -->
+        0,             <!-- 初始化评论量 -->
+        0,             <!-- 初始化收藏量 -->
+        0,             <!-- 0: 未删除 -->
+        NOW(),
+        NOW()
+        )
+    </insert>
+
+    <!-- 3. 修改文章 -->
+    <!-- 建议在 WHERE 条件中加上 authorNo，确保用户只能修改自己的文章（安全双保险） -->
+    <!-- 修改文章 -->
+    <update id="articleUpdate" parameterType="com.serenedream.blog.entity.Article">
+        UPDATE article
+        <set>
+            <!-- 1. 基本内容更新 -->
+            <if test="title != null and title != ''">
+                title = #{title},
+            </if>
+            <if test="content != null and content != ''">
+                content = #{content},
+            </if>
+            <if test="summary != null">
+                summary = #{summary},
+            </if>
+
+            <!-- 2. 分类更新：注意现在存储的是 category_no -->
+            <if test="categoryNo != null and categoryNo != ''">
+                category_no = #{categoryNo},
+            </if>
+
+            <!-- 3. 补充字段：封面和关键词 -->
+            <if test="coverImage != null">
+                cover_image = #{coverImage},
+            </if>
+            <if test="keywords != null">
+                keywords = #{keywords},
+            </if>
+
+            <!-- 4. 强制更新最后修改时间 -->
+            gmt_modified = NOW()
+        </set>
+        WHERE article_no = #{articleNo}  <!-- 建议用对外编号 article_no 定位 -->
+        AND user_no = #{authorNo}      <!-- 这里的 authorNo 是从 Token 解析出来的，防止越权 -->
+        AND is_deleted = 0             <!-- 只有未删除的文章才能修改 -->
+    </update>
+
+    <!-- 4. 删除文章 (逻辑删除) -->
+    <!-- 同样建议加上 authorNo 校验 -->
+    <update id="articleDelete" parameterType="com.serenedream.blog.dto.ArticleDeleteDTO">
+        UPDATE article
+        SET is_deleted = 1,
+        gmt_modified = NOW()
+        WHERE article_no = #{articleNo}
+        AND user_no = #{authorNo}  <!-- 安全校验：确保只有作者本人能删 -->
+        AND is_deleted = 0         <!-- 只有未被删除的文章才执行 -->
+    </update>
 </mapper>

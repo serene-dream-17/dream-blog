@@ -1,5 +1,7 @@
 package com.serenedream.blog.mapper;
 
+import com.serenedream.blog.entity.Article;
+import com.serenedream.blog.vo.ArticleDetailVO;
 import com.serenedream.blog.vo.ArticleListVO;
 import org.apache.ibatis.annotations.Param;
 
@@ -16,4 +18,14 @@ public interface ArticleMapper {
     List<ArticleListVO> selectLikeTSC(@Param("page") int page, @Param("len") int length, @Param("query") String query);
 
     List<ArticleListVO> selectByCategory(@Param("page") int page, @Param("len") int length, @Param("category") String category);
+
+    ArticleDetailVO selectById(@Param("article_no") String articleNo);
+
+    Article selectByArticleNo(@Param("articleNo") String articleNo);
+
+    int articlePublish(@Param("article") Article article);
+
+    int articleUpdate(@Param("article") Article article);
+
+    int articleDelete(@Param("articleNo") String articleNo,@Param("authNo") String authNo);
 }
