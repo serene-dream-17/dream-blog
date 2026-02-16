@@ -15,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @author: Serene Dream
@@ -139,12 +140,22 @@ public class ArticleController {
      */
     @DeleteMapping("delete")
     public Result<Void> articleDelete(@RequestBody ArticleDeleteDTO articleDeleteDTO) {
-        boolean validate = jwtUtil.validate(articleDeleteDTO.getUserToken());
+        String userToken = articleDeleteDTO.getUserToken();
+
+        boolean validate = jwtUtil.validate(userToken);
         if (!validate){
             return Result.error(null, "token 已过期");
         }
 
-        UserVO user = userService.getUserByUsername(jwtUtil.getUsernameByToken(articleDeleteDTO.getUserToken()));
+        String usernameByToken = jwtUtil.getUsernameByToken(userToken);
+
+        UserVO user = userService.getUserByUsername(usernameByToken);
+
+        String useRoleCodeByToken = jwtUtil.getUseRoleCodeByToken(userToken);
+
+        if (!useRoleCodeByToken.contains("ROLE_USER") || Objects.equals(usernameByToken, user.getUsername())){
+            return Result.error(null, "暂无权限");
+        }
 
         int articleDelete = articleService.articleDelete(articleDeleteDTO.getArticleNo(), user.getUserNo());
         if (articleDelete > 0) {
