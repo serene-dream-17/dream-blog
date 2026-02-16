@@ -1,4 +1,4 @@
-INSERT INTO article (article_no, user_no, category_id, title, content, summary, status, is_deleted, gmt_create,
+INSERT INTO article (article_no, user_no, category_no, title, content, summary, status, is_deleted, gmt_create,
                      gmt_modified, gmt_publish, view_count, like_count, comment_count, favorite_count, keywords)
 VALUES ('A2024000001', 'U20240001', 6, 'Java 21 新特性详解：虚拟线程实战', '虚拟线程是Java 21最重要的特性...',
         '一文读懂Java 21虚拟线程的使用场景和最佳实践', 1, 0, NOW() - INTERVAL 30 DAY, NOW() - INTERVAL 30 DAY,
