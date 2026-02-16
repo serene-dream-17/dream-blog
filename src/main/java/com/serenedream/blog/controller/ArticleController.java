@@ -153,7 +153,7 @@ public class ArticleController {
 
         String useRoleCodeByToken = jwtUtil.getUseRoleCodeByToken(userToken);
 
-        if (!useRoleCodeByToken.contains("ROLE_USER") || Objects.equals(usernameByToken, user.getUsername())){
+        if (!useRoleCodeByToken.contains("ADMIN") || Objects.equals(usernameByToken, user.getUsername())){
             return Result.error(null, "暂无权限");
         }
 
