@@ -4,13 +4,12 @@ import com.serenedream.blog.common.Result;
 import com.serenedream.blog.dto.LoginDTO;
 import com.serenedream.blog.dto.RegisterDTO;
 import com.serenedream.blog.service.AuthService;
+import com.serenedream.blog.service.RoleService;
 import com.serenedream.blog.util.JwtUtil;
 import com.serenedream.blog.vo.LoginVO;
 import com.serenedream.blog.vo.RegisterVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Objects;
 
 /**
  * @author: Serene Dream
@@ -26,6 +25,9 @@ public class AuthController {
     @Autowired
     AuthService authService;
 
+    @Autowired
+    RoleService roleService;
+
     /**
      * 用户登录
      *
@@ -40,7 +42,7 @@ public class AuthController {
             return Result.error(null, "用户不存在");
         }
 
-        String token = jwtUtil.generateToken(vo.getUserNo(), vo.getUsername(), vo.getEmail());
+        String token = jwtUtil.generateToken(vo.getUserNo(), vo.getUsername(), roleService.getRoleCodeByUserNo(vo.getUserNo()));
         vo.setToken(token);
         return Result.success(vo, "登录成功");
     }
@@ -58,7 +60,7 @@ public class AuthController {
             return Result.error(null, "注册信息中存在错误");
         }
 
-        String token = jwtUtil.generateToken(register.getUserNo(), register.getUsername(), register.getEmail());
+        String token = jwtUtil.generateToken(register.getUserNo(), register.getUsername(), roleService.getRoleCodeByUserNo(register.getUserNo()));
         register.setToken(token);
         return Result.success(register, "注册成功");
     }
