@@ -21,7 +21,7 @@ public interface ArticleMapper {
 
     List<ArticleListVO> selectByCategory(@Param("page") int page, @Param("len") int length, @Param("category") String category);
 
-    ArticleDetailVO selectById(@Param("article_no") String articleNo);
+    ArticleDetailVO selectById(@Param("articleNo") String articleNo);
 
     Article selectByArticleNo(@Param("articleNo") String articleNo);
 

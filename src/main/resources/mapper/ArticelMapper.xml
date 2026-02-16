@@ -62,7 +62,7 @@
         <include refid="ArticleListSelect"/>
         WHERE a.is_deleted = 0 AND a.status = 1
         ORDER BY a.gmt_create DESC
-        LIMIT #{offset}, #{len}  <!-- Service层计算好 offset = (page-1)*len -->
+        LIMIT #{page}, #{len}  <!-- Service层计算好 page = (page-1)*len -->
     </select>
 
     <select id="selectLikeTSC" resultMap="ListResultMap">
@@ -72,7 +72,7 @@
         OR a.summary LIKE CONCAT('%', #{query}, '%')
         OR a.content LIKE CONCAT('%', #{query}, '%'))
         ORDER BY a.gmt_create DESC
-        LIMIT #{offset}, #{len}
+        LIMIT #{page}, #{len}
     </select>
 
     <select id="selectByCategory" resultMap="ListResultMap">
@@ -80,10 +80,10 @@
         WHERE a.is_deleted = 0 AND a.status = 1
         AND c.category_name = #{category}
         ORDER BY a.gmt_create DESC
-        LIMIT #{offset}, #{len}
+        LIMIT #{page}, #{len}
     </select>
 
-    <select id="getDetail" resultType="com.serenedream.blog.vo.ArticleDetailVO">
+    <select id="selectById" resultType="com.serenedream.blog.vo.ArticleDetailVO">
         SELECT a.article_no     AS articleNo,
                a.title,
                a.content,
