@@ -21,6 +21,7 @@ public class ArticleListVO {
     private String coverImage;
 
     // 作者信息
+    private String userNo;
     // 作者昵称
     private String authorName;
     // 作者头像
