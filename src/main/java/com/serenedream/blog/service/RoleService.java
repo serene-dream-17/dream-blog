@@ -1,0 +1,14 @@
+package com.serenedream.blog.service;
+
+import com.serenedream.blog.vo.RoleVo;
+
+import java.util.List;
+
+/**
+ * @author: Serene Dream
+ * @DateTime: 2026/2/16 : 14:05
+ * @Explanation: 角色相关的服务接口
+ */
+public interface RoleService {
+    List<RoleVo> selectRoleByUserNo(String userNo);
+}
