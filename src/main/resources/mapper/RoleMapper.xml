@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.serenedream.blog.mapper.RoleMapper">
+
+    <resultMap id="BaseResultMap" type="com.serenedream.blog.entity.Role">
+        <id property="id" column="id"/>
+        <result property="roleNo" column="role_no"/>
+        <result property="roleName" column="role_name"/>
+        <result property="roleCode" column="role_code"/>
+        <result property="status" column="status"/>
+        <result property="isDeleted" column="is_deleted"/>
+        <result property="gmtCreate" column="gmt_create"/>
+        <result property="gmtModified" column="gmt_modified"/>
+    </resultMap>
+    
+    <resultMap id="simpleResultMap" type="com.serenedream.blog.vo.RoleVo">
+        <result property="roleNo" column="role_no"/>
+        <result property="roleName" column="role_name"/>
+        <result property="roleCode" column="role_code"/>
+    </resultMap>
+
+    <select id="selectRoleByUserNo" resultMap="simpleResultMap">
+        SELECT
+            r.role_no,
+            r.role_name,
+            r.role_code
+        FROM role r
+                 INNER JOIN user_role ur ON r.role_no = ur.role_no
+        WHERE ur.user_no = #{userNo}
+          AND r.is_deleted = 0
+    </select>
+
+</mapper>
