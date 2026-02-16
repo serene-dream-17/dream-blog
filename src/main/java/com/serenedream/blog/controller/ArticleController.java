@@ -151,7 +151,7 @@ public class ArticleController {
 
         UserVO user = userService.getUserByUsername(usernameByToken);
 
-        String useRoleCodeByToken = jwtUtil.getUseRoleCodeByToken(userToken);
+        List<String> useRoleCodeByToken = jwtUtil.getRoleCodesByToken(userToken);
 
         if (!useRoleCodeByToken.contains("ADMIN") || Objects.equals(usernameByToken, user.getUsername())){
             return Result.error(null, "暂无权限");

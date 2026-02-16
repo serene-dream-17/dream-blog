@@ -25,12 +25,7 @@ public class RoleServiceImpl implements RoleService {
     }
 
     @Override
-    public String getRoleCodeByUserNo(String userNo) {
-        List<String> roleCodes = roleMapper.getRoleCodeByUserNo(userNo);
-        StringBuilder res = new StringBuilder();
-        for (String roleCode : roleCodes) {
-            res.append(',').append(roleCode);
-        }
-        return res.toString();
+    public List<String> getRoleCodeByUserNo(String userNo) {
+        return roleMapper.getRoleCodeByUserNo(userNo);
     }
 }

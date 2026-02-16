@@ -12,5 +12,5 @@ import java.util.List;
 public interface RoleService {
     List<RoleVO> selectRoleByUserNo(String userNo);
 
-    String getRoleCodeByUserNo(String userNo);
+    List<String> getRoleCodeByUserNo(String userNo);
 }
