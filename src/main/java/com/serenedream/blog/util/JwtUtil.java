@@ -6,17 +6,14 @@ import cn.hutool.json.JSONObject;
 import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTPayload;
 import cn.hutool.jwt.JWTUtil;
+import com.serenedream.blog.vo.PermissionVO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-/**
- * @author: Serene Dream
- * @DateTime: 2026/2/14 : 10:33
- * @Explanation: 生成 JWT token，校验 token，从 token 中获取对应的用户数据
- */
 @Component
 public class JwtUtil {
     @Value("${jwt.secret}")
@@ -24,99 +21,89 @@ public class JwtUtil {
     @Value("${jwt.expiration}")
     private int expiration;
 
+    // 定义常量防止 Key 写错
+    private static final String KEY_USER_NO = "userNo";
+    private static final String KEY_USERNAME = "username";
+    private static final String KEY_ROLES = "roleCode";
+    private static final String KEY_PERMISSIONS = "permissions";
+
     // 生成Token
-    public String generateToken(String userNo, String username, String roleCode) {
+    public String generateToken(String userNo, String username, List<String> roleCode, List<PermissionVO> permissions) {
         Map<String, Object> payload = new HashMap<>();
-        payload.put("userNO", userNo);
-        payload.put("username", username);
-        payload.put("roleCode", roleCode);
+        payload.put(KEY_USER_NO, userNo);
+        payload.put(KEY_USERNAME, username);
+        payload.put(KEY_ROLES, roleCode);
+        payload.put(KEY_PERMISSIONS, permissions);
 
         DateTime now = DateTime.now();
+        // 如果 expiration 的单位是月，建议确认业务需求。通常建议用 DateField.DAY 或 HOUR
         DateTime expire = now.offsetNew(DateField.MONTH, expiration);
 
         payload.put(JWTPayload.ISSUED_AT, now);
         payload.put(JWTPayload.NOT_BEFORE, now);
         payload.put(JWTPayload.EXPIRES_AT, expire);
 
-        String token = JWTUtil.createToken(payload, key.getBytes());
-
-        return token;
+        return JWTUtil.createToken(payload, key.getBytes());
     }
 
-    // 校验 token
+    // 校验 token 有效性
     public boolean validate(String token) {
         try {
             JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
-            // 1. verify() 校验签名（验证密钥是否正确）
-            // 2. validate(0) 校验时间（验证是否过期）
             return jwt.verify() && jwt.validate(0);
         } catch (Exception e) {
-            // 解析异常或校验失败
             return false;
         }
     }
 
+    // 获取并解析 Payload (带安全校验)
     public JSONObject getJSONObject(String token) {
-        JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
-        JSONObject payloads = jwt.getPayloads();
+        try {
+            JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
+            // 签名不对直接返回空
+            if (!jwt.verify()) return null;
 
-        // 返回给前端之前，删除额外增加的几个时间值
-        payloads.remove(JWTPayload.ISSUED_AT);
-        payloads.remove(JWTPayload.NOT_BEFORE);
-        payloads.remove(JWTPayload.EXPIRES_AT);
-
-        return payloads;
+            JSONObject payloads = jwt.getPayloads();
+            // 移除时间戳，只保留业务数据
+            payloads.remove(JWTPayload.ISSUED_AT);
+            payloads.remove(JWTPayload.NOT_BEFORE);
+            payloads.remove(JWTPayload.EXPIRES_AT);
+            return payloads;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
-    /**
-     * 2. 刷新 Token (你的 refreshToken 方法)
-     * 逻辑：解析旧 Token -> 拿到用户信息 -> 重新生成一个新的 Token
-     */
+    // 刷新 Token
     public String refreshToken(String oldToken) {
-        // 先解析旧 Token (这里注意：刷新时通常允许旧 Token 刚过期不久)
-        JWT jwt = JWTUtil.parseToken(oldToken).setKey(key.getBytes());
+        // 直接利用封装好的方法
+        JSONObject payloads = getJSONObject(oldToken);
+        if (payloads == null) return null;
 
-        // 校验签名（不管有没有过期，签名必须得对）
-        if (!jwt.verify()) {
-            return null;
-        }
+        // 提取信息 (修正了之前大小写不一致的问题)
+        String userNo = payloads.getStr(KEY_USER_NO);
+        String username = payloads.getStr(KEY_USERNAME);
+        List<String> roleCode = payloads.getBeanList(KEY_ROLES, String.class);
+        List<PermissionVO> permissions = payloads.getBeanList(KEY_PERMISSIONS, PermissionVO.class);
 
-        JSONObject payloads = jwt.getPayloads();
-
-        // 从旧 Payload 中提取信息
-        String userNo = payloads.getStr("userNo");
-        String username = payloads.getStr("username");
-        String roleCode = payloads.getStr("roleCode");
-
-        // 调用之前的生成方法，产生一个过期时间刷新的新 Token
-        return generateToken(userNo, username, roleCode);
+        return generateToken(userNo, username, roleCode, permissions);
     }
 
+    // 获取用户名
     public String getUsernameByToken(String token) {
-        // 先解析旧 Token (这里注意：刷新时通常允许旧 Token 刚过期不久)
-        JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
-
-        // 校验签名（不管有没有过期，签名必须得对）
-        if (!jwt.verify()) {
-            return null;
-        }
-
-        JSONObject payloads = jwt.getPayloads();
-
-        return payloads.getStr("username");
+        JSONObject payloads = getJSONObject(token);
+        return payloads != null ? payloads.getStr(KEY_USERNAME) : null;
     }
 
-    public String getUseRoleCodeByToken(String token) {
-        // 先解析旧 Token (这里注意：刷新时通常允许旧 Token 刚过期不久)
-        JWT jwt = JWTUtil.parseToken(token).setKey(key.getBytes());
+    // 获取角色列表 (修正了返回值类型)
+    public List<String> getRoleCodesByToken(String token) {
+        JSONObject payloads = getJSONObject(token);
+        return payloads != null ? payloads.getBeanList(KEY_ROLES, String.class) : null;
+    }
 
-        // 校验签名（不管有没有过期，签名必须得对）
-        if (!jwt.verify()) {
-            return null;
-        }
-
-        JSONObject payloads = jwt.getPayloads();
-
-        return payloads.getStr("roleCode");
+    // 获取权限列表
+    public List<String> getPermissionsByToken(String token) {
+        JSONObject payloads = getJSONObject(token);
+        return payloads != null ? payloads.getBeanList(KEY_PERMISSIONS, String.class) : null;
     }
 }
