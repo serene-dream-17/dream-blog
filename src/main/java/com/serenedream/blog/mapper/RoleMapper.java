@@ -1,6 +1,6 @@
 package com.serenedream.blog.mapper;
 
-import com.serenedream.blog.vo.RoleVo;
+import com.serenedream.blog.vo.RoleVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -13,5 +13,7 @@ import java.util.List;
  */
 @Mapper
 public interface RoleMapper {
-    List<RoleVo> selectRoleByUserNo(@Param("userNo") String userNo);
+    List<RoleVO> selectRoleByUserNo(@Param("userNo") String userNo);
+
+    List<String> getRoleCodeByUserNo(@Param("userNo") String userNo);
 }

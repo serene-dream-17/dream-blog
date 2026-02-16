@@ -32,4 +32,13 @@
           AND r.is_deleted = 0
     </select>
 
+    <select id="getRoleCodeByUserNo" resultType="string">
+        SELECT
+            r.role_code
+        FROM role r
+                 INNER JOIN user_role ur ON r.role_no = ur.role_no
+        WHERE ur.user_no = #{userNo}
+          AND r.is_deleted = 0
+    </select>
+
 </mapper>
