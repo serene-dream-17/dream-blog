@@ -25,11 +25,11 @@ public class JwtUtil {
     private int expiration;
 
     // 生成Token
-    public String generateToken(String userNo, String username, String email) {
+    public String generateToken(String userNo, String username, String roleCode) {
         Map<String, Object> payload = new HashMap<>();
         payload.put("userNO", userNo);
         payload.put("username", username);
-        payload.put("email", email);
+        payload.put("roleCode", roleCode);
 
         DateTime now = DateTime.now();
         DateTime expire = now.offsetNew(DateField.MONTH, expiration);
@@ -86,10 +86,10 @@ public class JwtUtil {
         // 从旧 Payload 中提取信息
         String userNo = payloads.getStr("userNo");
         String username = payloads.getStr("username");
-        String email = payloads.getStr("email");
+        String roleCode = payloads.getStr("roleCode");
 
         // 调用之前的生成方法，产生一个过期时间刷新的新 Token
-        return generateToken(userNo, username, email);
+        return generateToken(userNo, username, roleCode);
     }
 
     public String getUsernameByToken(String token) {
