@@ -15,7 +15,7 @@
         <result property="gmtModified" column="gmt_modified"/>
     </resultMap>
     
-    <resultMap id="simpleResultMap" type="com.serenedream.blog.vo.RoleVo">
+    <resultMap id="simpleResultMap" type="com.serenedream.blog.vo.RoleVO">
         <result property="roleNo" column="role_no"/>
         <result property="roleName" column="role_name"/>
         <result property="roleCode" column="role_code"/>

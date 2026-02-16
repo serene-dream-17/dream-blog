@@ -1,6 +1,6 @@
 package com.serenedream.blog.service;
 
-import com.serenedream.blog.vo.RoleVo;
+import com.serenedream.blog.vo.RoleVO;
 
 import java.util.List;
 
@@ -10,5 +10,5 @@ import java.util.List;
  * @Explanation: 角色相关的服务接口
  */
 public interface RoleService {
-    List<RoleVo> selectRoleByUserNo(String userNo);
+    List<RoleVO> selectRoleByUserNo(String userNo);
 }
