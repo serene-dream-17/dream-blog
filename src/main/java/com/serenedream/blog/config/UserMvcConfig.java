@@ -19,12 +19,28 @@ public class UserMvcConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(userInterceptor)
+                // 拦截所有路径
                 .addPathPatterns("/**")
                 .excludePathPatterns(
-                        "/test",
+                        // 1. 认证相关
+                        "/auth/login",
                         "/auth/register",
                         "/auth/send-code",
-                        "/auth/login"
+
+                        // 2. 文章阅读相关（游客可见）
+                        // 注意：这里用 ** 匹配所有ID
+                        "/article/list",
+                        "/article/search",
+                        "/article/search-category",
+                        "/article/detail/**",
+
+                        // 3. 静态资源与文件
+                        // 放行上传的头像和文章图片
+                        "/files/**",
+                        // 放行 SpringBoot 内部错误页面（防止报错时拦截器二次拦截导致信息丢失）
+                        "/error",
+                        // 测试接口
+                        "/test"
                 );
     }
 }
