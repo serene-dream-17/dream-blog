@@ -8,7 +8,7 @@ CREATE TABLE category
     category_name varchar(50) NOT NULL COMMENT '分类名称',
 
     -- 3. 层级结构（关键！）
-    parent_id     bigint unsigned DEFAULT NULL COMMENT '父分类ID（0表示顶级分类）',
+    parent_no     bigint unsigned DEFAULT NULL COMMENT '父分类ID（NULL 表示顶级分类）',
     level         tinyint unsigned NOT NULL DEFAULT '1' COMMENT '层级（1:一级,2:二级,3:三级）',
     path          varchar(500)         DEFAULT NULL COMMENT '分类路径（如 /1/10/100）',
 
@@ -28,7 +28,7 @@ CREATE TABLE category
     -- 7. 索引
     PRIMARY KEY (id),
     UNIQUE KEY uk_category_no (category_no),
-    KEY           idx_parent_id (parent_id),
+    KEY           idx_parent_no (parent_no),
     KEY           idx_level (level),
     KEY           idx_sort_order (sort_order),
     KEY           idx_status (status)
