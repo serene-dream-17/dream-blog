@@ -34,6 +34,8 @@ public class UserMvcConfig implements WebMvcConfigurer {
                         "/article/search-category",
                         "/article/detail/**",
 
+                        "/category/**",
+
                         // 3. 静态资源与文件
                         // 放行上传的头像和文章图片
                         "/files/**",
