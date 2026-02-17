@@ -15,7 +15,7 @@ public class ArticleQueryDTO {
     // 每页条数，默认10条
     private Integer size = 10;
     // 分类ID（筛选）
-    private Long categoryId;
+    private String categoryNo;
     // 搜索关键词
     private String keyword;
     // 排序字段

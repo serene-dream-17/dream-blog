@@ -15,7 +15,7 @@ public class ArticleUpdateDTO {
     private String content;
     private String summary;
     private String coverImage;
-    private Long categoryId;
+    private String categoryNo;
     private String keywords;
     private Integer status;
     private String userToken;

@@ -18,7 +18,7 @@ public class ArticleCreateDTO {
     // 封面图
     private String coverImage;
     // 分类ID
-    private Long categoryId;
+    private String categoryNo;
     // SEO关键词
     private String keywords;
     // 0:草稿, 1:发布
