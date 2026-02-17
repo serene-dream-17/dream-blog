@@ -1,9 +1,13 @@
 package com.serenedream.blog.controller;
 
 import com.serenedream.blog.service.CategoryService;
+import com.serenedream.blog.vo.CategoryVO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 /**
  * @author: Serene Dream
@@ -16,4 +20,8 @@ public class CategoryController {
     @Autowired
     CategoryService categoryService;
 
+    @GetMapping("list")
+    public List<CategoryVO> categoryList() {
+        return categoryService.categoryList();
+    }
 }
