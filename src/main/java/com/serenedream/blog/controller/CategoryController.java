@@ -1,5 +1,6 @@
 package com.serenedream.blog.controller;
 
+import com.serenedream.blog.common.Result;
 import com.serenedream.blog.service.CategoryService;
 import com.serenedream.blog.vo.CategoryVO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +22,8 @@ public class CategoryController {
     CategoryService categoryService;
 
     @GetMapping("list")
-    public List<CategoryVO> categoryList() {
-        return categoryService.categoryList();
+    public Result<List<CategoryVO>> categoryList() {
+        List<CategoryVO> vo = categoryService.categoryList();
+        return Result.success(vo, "分类查询成功");
     }
 }
