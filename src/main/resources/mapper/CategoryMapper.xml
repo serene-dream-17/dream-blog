@@ -36,7 +36,6 @@
 
     <resultMap id="CategoryTreeMap" type="com.serenedream.blog.vo.CategoryVO">
         <!-- 基础字段映射 (建议直接复制你之前的映射) -->
-        <id property="id" column="id"/>
         <result property="categoryNo" column="category_no"/>
         <result property="categoryName" column="category_name"/>
         <result property="parentId" column="parent_id"/>
@@ -89,7 +88,6 @@
     <!-- 根据业务编号查询分类详情（用于业务逻辑处理） -->
     <select id="selectByNo" resultMap="BaseResultMap">
         SELECT
-            id,
             category_no,
             category_name,
             parent_id,

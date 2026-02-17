@@ -28,6 +28,7 @@ public class ArticleListVO {
     private String authorAvatar;
 
     // 分类信息
+    private long categoryNo;
     // 分类名称
     private String categoryName;
 

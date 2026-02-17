@@ -13,7 +13,6 @@ import java.util.List;
 @Data
 public class CategoryVO {
     // 组装树结构必须要有 ID
-    private Long id;
     private String categoryNo;
     private String categoryName;
     private Long parentId;
