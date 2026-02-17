@@ -34,29 +34,60 @@
         <result property="articleCount" column="article_count"/>
     </resultMap>
 
-    <!-- ========== 2. 展示对象映射 (VO) ========== -->
-    <resultMap id="CategoryVOResultMap" type="com.serenedream.blog.vo.CategoryVO">
-
-        <!-- 核心标识 -->
+    <resultMap id="CategoryTreeMap" type="com.serenedream.blog.vo.CategoryVO">
+        <!-- 基础字段映射 (建议直接复制你之前的映射) -->
+        <id property="id" column="id"/>
         <result property="categoryNo" column="category_no"/>
-
-        <!-- 分类信息 -->
         <result property="categoryName" column="category_name"/>
-
-        <!-- 层级结构 -->
         <result property="parentId" column="parent_id"/>
         <result property="level" column="level"/>
         <result property="path" column="path"/>
-
-        <!-- 排序与展示 -->
         <result property="sortOrder" column="sort_order"/>
         <result property="icon" column="icon"/>
-
-        <!-- 统计信息 -->
         <result property="articleCount" column="article_count"/>
+
+        <!-- 2. 嵌套查询关键点： -->
+        <!-- property: VO中的集合属性名 -->
+        <!-- ofType: 集合中的元素类型 -->
+        <!-- column: 将当前行的 'id' 作为参数传给下一个查询 -->
+        <!-- select: 指向下面定义的查询子类的 SQL ID -->
+        <collection property="children"
+                    ofType="com.serenedream.blog.vo.CategoryVO"
+                    column="id"
+                    select="selectSubCategories"/>
     </resultMap>
 
-    <select id="categoryList" resultMap="CategoryVOResultMap">
+    <!-- 3. 主查询：入口只查顶级分类 (parent_id = 0) -->
+    <select id="categoryList" resultMap="CategoryTreeMap">
+        SELECT *
+        FROM category
+        WHERE parent_id = 0
+          AND is_deleted = 0
+          AND status = 1
+        ORDER BY sort_order ASC
+    </select>
+
+    <!-- 4. 递归子查询：供 collection 标签自动调用 -->
+    <select id="selectSubCategories" resultMap="CategoryTreeMap">
+        SELECT *
+        FROM category
+        WHERE parent_id = #{id}
+          AND is_deleted = 0
+          AND status = 1
+        ORDER BY sort_order ASC
+    </select>
+
+    <update id="increaseArticleCountBatch">
+        UPDATE category
+        SET article_count = article_count + 1
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <!-- 根据业务编号查询分类详情（用于业务逻辑处理） -->
+    <select id="selectByNo" resultMap="BaseResultMap">
         SELECT
             id,
             category_no,
@@ -66,10 +97,12 @@
             path,
             sort_order,
             icon,
+            status,
+            is_deleted,
             article_count
         FROM category
-        WHERE is_deleted = 0
-          AND status = 1
-        ORDER BY sort_order ASC, gmt_create DESC
+        WHERE category_no = #{categoryNo}
+          AND is_deleted = 0
+        LIMIT 1
     </select>
 </mapper>

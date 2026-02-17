@@ -2,18 +2,24 @@ package com.serenedream.blog.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.StrUtil;
 import com.serenedream.blog.dto.ArticleDeleteDTO;
 import com.serenedream.blog.dto.ArticlePublishDTO;
 import com.serenedream.blog.dto.ArticleUpdateDTO;
 import com.serenedream.blog.entity.Article;
+import com.serenedream.blog.entity.Category;
 import com.serenedream.blog.mapper.ArticleMapper;
+import com.serenedream.blog.mapper.CategoryMapper;
 import com.serenedream.blog.service.ArticleService;
 import com.serenedream.blog.vo.ArticleDetailVO;
 import com.serenedream.blog.vo.ArticleListVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * @author: Serene Dream
@@ -24,6 +30,9 @@ import java.util.List;
 public class ArticleServiceImpl implements ArticleService {
     @Autowired
     ArticleMapper articleMapper;
+
+    @Autowired
+    CategoryMapper categoryMapper;
 
     @Override
     public List<ArticleListVO> list(int page, int length) {
@@ -52,11 +61,30 @@ public class ArticleServiceImpl implements ArticleService {
         return article;
     }
 
+    @Transactional
     @Override
     public int articlePublish(ArticlePublishDTO articleDTO) {
         Article article = BeanUtil.copyProperties(articleDTO, Article.class);
         article.setArticleNo(IdUtil.fastSimpleUUID());
-        return articleMapper.articlePublish(article);
+        int result = articleMapper.articlePublish(article);
+
+        if (result > 0) {
+            // 1. 获取当前分类
+            Category cat = categoryMapper.selectByNo(articleDTO.getCategoryNo());
+
+            // 2. 解析 path，例如 "/1/10/100/"
+            // 注意：利用字符串分割拿到 [1, 10, 100]
+            List<Long> ids = Arrays.stream(cat.getPath().split("/"))
+                    .filter(s -> !s.isEmpty())
+                    .map(Long::valueOf)
+                    .collect(Collectors.toList());
+
+            // 3. 执行批量 +1
+            categoryMapper.increaseArticleCountBatch(ids);
+        }
+
+
+        return result;
     }
 
     @Override
