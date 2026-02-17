@@ -4,7 +4,7 @@ CREATE TABLE article
     id             bigint unsigned NOT NULL AUTO_INCREMENT COMMENT '主键ID',
     article_no     varchar(32)  NOT NULL COMMENT '文章唯一编号（对外）',
     user_no        varchar(32)  NOT NULL COMMENT '作者用户编号',
-    category_no    bigint unsigned DEFAULT NULL COMMENT '分类编号',
+    category_no    varchar(32)  DEFAULT NULL COMMENT '分类编号',
 
     -- 2. 文章内容
     title          varchar(200) NOT NULL COMMENT '文章标题',

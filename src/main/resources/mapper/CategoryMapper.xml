@@ -16,7 +16,7 @@
         <result property="categoryName" column="category_name"/>
 
         <!-- 层级结构 -->
-        <result property="parentId" column="parent_id"/>
+        <result property="parentNo" column="parent_no"/>
         <result property="level" column="level"/>
         <result property="path" column="path"/>
 
@@ -38,7 +38,7 @@
         <!-- 基础字段映射 (建议直接复制你之前的映射) -->
         <result property="categoryNo" column="category_no"/>
         <result property="categoryName" column="category_name"/>
-        <result property="parentId" column="parent_id"/>
+        <result property="parentNo" column="parent_no"/>
         <result property="level" column="level"/>
         <result property="path" column="path"/>
         <result property="sortOrder" column="sort_order"/>
@@ -60,7 +60,7 @@
     <select id="categoryList" resultMap="CategoryTreeMap">
         SELECT *
         FROM category
-        WHERE parent_id = 0
+        WHERE parent_no IS NULL
           AND is_deleted = 0
           AND status = 1
         ORDER BY sort_order ASC
@@ -70,7 +70,7 @@
     <select id="selectSubCategories" resultMap="CategoryTreeMap">
         SELECT *
         FROM category
-        WHERE parent_id = #{id}
+        WHERE parent_no = #{parentNo}
           AND is_deleted = 0
           AND status = 1
         ORDER BY sort_order ASC
@@ -90,7 +90,7 @@
         SELECT
             category_no,
             category_name,
-            parent_id,
+            parent_no,
             level,
             path,
             sort_order,
