@@ -29,5 +29,7 @@ public interface ArticleMapper {
 
     int articleUpdate(@Param("article") Article article);
 
-    int articleDelete(@Param("articleNo") String articleNo,@Param("authNo") String authNo);
+    int articleDelete(@Param("articleNo") String articleNo, @Param("authNo") String authNo);
+
+    List<ArticleListVO> selectByUserNo(@Param("page") int page, @Param("len") int length, @Param("userNo") String userNo);
 }

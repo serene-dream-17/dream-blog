@@ -164,4 +164,20 @@ public class ArticleController {
             return Result.error(null, "删除失败");
         }
     }
+
+    @GetMapping("personal-homepage")
+    public Result<PageListVO<ArticleListVO>> personalHomepage(@RequestParam(value = "page", defaultValue = "0") int page,
+                                                              @RequestParam(value = "len", defaultValue = "10") int length,
+                                                              @RequestParam String token){
+        boolean validate = jwtUtil.validate(token);
+        if (!validate) {
+            return Result.error(null, "token 已过期");
+        }
+
+        List<ArticleListVO> vo = articleService.selectByUserNo(page, length, jwtUtil.getUserNoByToken(token));
+        PageListVO<ArticleListVO> pageListVO = new PageListVO<>();
+        pageListVO.setTotal(vo.size());
+        pageListVO.setList(vo);
+        return Result.success(pageListVO, "根据 UserNo 查找对应的文章");
+    }
 }

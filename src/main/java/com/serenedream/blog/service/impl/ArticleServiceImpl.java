@@ -102,4 +102,9 @@ public class ArticleServiceImpl implements ArticleService {
     public Article selectByArticleNo(String articleNo) {
         return articleMapper.selectByArticleNo(articleNo);
     }
+
+    @Override
+    public List<ArticleListVO> selectByUserNo(int page, int length, String userNo) {
+        return articleMapper.selectByUserNo(page, length, userNo);
+    }
 }

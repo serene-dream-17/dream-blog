@@ -89,6 +89,12 @@ public class JwtUtil {
         return generateToken(userNo, username, roleCode, permissions);
     }
 
+    // 获取用户 no
+    public String getUserNoByToken(String token) {
+        JSONObject payloads = getJSONObject(token);
+        return payloads != null ? payloads.getStr(KEY_USER_NO) : null;
+    }
+
     // 获取用户名
     public String getUsernameByToken(String token) {
         JSONObject payloads = getJSONObject(token);
