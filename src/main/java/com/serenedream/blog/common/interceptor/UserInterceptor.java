@@ -21,23 +21,31 @@ public class UserInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        // 【关键】如果是 OPTIONS 请求，直接放行，不校验 Token
+        // 1. 放行 OPTIONS 请求
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
         }
 
-        String token = request.getHeader("Authorization");
-        if (StrUtil.isNotBlank(token)) {
-            if (token.startsWith("Bearer ")) {
-                token = token.substring(7);
-            }
+        // 2. 获取 Header 中的 Authorization
+        String authHeader = request.getHeader("Authorization");
+        String token = null;
+
+        if (StrUtil.isNotBlank(authHeader) && authHeader.startsWith("Bearer ")) {
+            token = authHeader.substring(7);
         }
 
-        // token无效，返回401
+        // 3. 核心逻辑修改：验证 Token
+        // 如果 token 不为空且验证通过，直接放行
+        if (StrUtil.isNotBlank(token) && jwtUtil.validate(token)) {
+            return true;
+        }
+
+        // 4. 只有验证失败才走到这里：返回 401
         response.setStatus(401);
         response.setContentType("application/json;charset=UTF-8");
-        response.getWriter().write("{\"code\":401,\"message\":\"未登录\"}");
+        response.getWriter().write("{\"code\":401,\"message\":\"登录已过期或未登录\"}");
 
-        return jwtUtil.validate(token);
+        // 拦截请求
+        return false;
     }
 }
