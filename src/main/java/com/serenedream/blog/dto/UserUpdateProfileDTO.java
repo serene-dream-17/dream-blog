@@ -12,6 +12,7 @@ import java.time.LocalDate;
  */
 @Data
 public class UserUpdateProfileDTO {
+    private String userNo;
     private String name;
     private String sex;
     private String introduction;

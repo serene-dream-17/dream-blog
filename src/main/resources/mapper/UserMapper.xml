@@ -53,28 +53,30 @@
         </trim>
     </insert>
 
-    <update id="updateProfile" parameterType="com.serenedream.blog.entity.User">
+    <update id="updateProfile">
         UPDATE user
         <set>
-            <!-- 使用 if 标签判断，只有不为空时才拼接 SQL -->
-            <if test="name != null and name != ''">
-                `name` = #{name},
+            <!-- 1. 所有的 test 条件必须加上 user. 前缀 -->
+            <if test="user.name != null and user.name != ''">
+                `name` = #{user.name},
             </if>
-            COALESCE(#{user.sex}, 'U'),
-            <if test="introduction != null">
-                introduction = #{introduction},
+            <!-- 2. 修正 sex 的写法，不要漏掉字段名赋值 -->
+            <if test="user.sex != null and user.sex != ''">
+                `sex` = #{user.sex},
             </if>
-            <if test="birthday != null">
-                birthday = #{birthday},
+            <if test="user.introduction != null">
+                introduction = #{user.introduction},
             </if>
-            <if test="avatarUrl != null and avatarUrl != ''">
-                avatar_url = #{avatarUrl},
+            <if test="user.birthday != null">
+                birthday = #{user.birthday},
             </if>
-
+            <if test="user.avatarUrl != null and user.avatarUrl != ''">
+                avatar_url = #{user.avatarUrl},
+            </if>
             gmt_modified = NOW()
         </set>
-        WHERE username = #{user.username}
-        <!-- 或者使用 WHERE user_no = #{userNo} -->
+        <!-- 3. WHERE 条件建议使用外部传入的 username 参数 -->
+        WHERE username = #{user.username} AND is_deleted = 0
     </update>
 
     <update id="updatePassword">
