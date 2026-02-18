@@ -11,6 +11,7 @@ import com.serenedream.blog.vo.ArticleDetailVO;
 import com.serenedream.blog.vo.ArticleListVO;
 import com.serenedream.blog.vo.PageListVO;
 import com.serenedream.blog.vo.UserVO;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -168,7 +169,10 @@ public class ArticleController {
     @GetMapping("personal-homepage")
     public Result<PageListVO<ArticleListVO>> personalHomepage(@RequestParam(value = "page", defaultValue = "0") int page,
                                                               @RequestParam(value = "len", defaultValue = "10") int length,
-                                                              @RequestParam String token){
+                                                              HttpServletRequest request){
+        String auth = request.getHeader("Authorization");
+        String token = auth.substring(7);
+
         boolean validate = jwtUtil.validate(token);
         if (!validate) {
             return Result.error(null, "token 已过期");
