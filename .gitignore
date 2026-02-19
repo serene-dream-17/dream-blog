@@ -41,3 +41,6 @@ application-dev.properties
 
 ### http 测试文件 ###
 /http
+
+### log 日志文件 ###
+logs
