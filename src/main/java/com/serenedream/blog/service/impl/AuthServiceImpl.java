@@ -34,6 +34,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public RegisterVO register(RegisterDTO register) {
         User user = BeanUtil.copyProperties(register, User.class);
+        user.setUserNo(IdUtil.fastSimpleUUID());
 
         int insert = userMapper.insert(user);
 
