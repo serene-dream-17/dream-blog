@@ -140,7 +140,7 @@
           AND is_deleted = 0
     </update>
 
-    <select id="selectByUserNo" resultType="com.serenedream.blog.vo.ArticleListVO">
+    <select id="selectByUserNo" resultMap="ListResultMap">
         <include refid="ArticleListSelect"/>
         WHERE a.user_no = #{userNo}
         ORDER BY a.gmt_publish DESC /* 个人主页通常按时间倒序 */
