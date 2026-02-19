@@ -3,6 +3,7 @@ package com.serenedream.blog.controller;
 import com.serenedream.blog.common.Result;
 import com.serenedream.blog.service.CategoryService;
 import com.serenedream.blog.vo.CategoryVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,6 +18,7 @@ import java.util.List;
  */
 @RequestMapping("category")
 @RestController
+@Slf4j
 public class CategoryController {
     @Autowired
     CategoryService categoryService;

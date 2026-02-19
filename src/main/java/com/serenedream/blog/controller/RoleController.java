@@ -1,5 +1,6 @@
 package com.serenedream.blog.controller;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 
 /**
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Controller;
  * @Explanation: 管理员控制角色对于用户的增删改查
  */
 @Controller
+@Slf4j
 public class RoleController {
 
 }

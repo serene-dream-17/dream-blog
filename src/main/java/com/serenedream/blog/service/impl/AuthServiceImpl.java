@@ -9,6 +9,7 @@ import com.serenedream.blog.mapper.UserMapper;
 import com.serenedream.blog.service.AuthService;
 import com.serenedream.blog.vo.LoginVO;
 import com.serenedream.blog.vo.RegisterVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
  * @Explanation: 提供用户登录、注册的服务
  */
 @Service
+@Slf4j
 public class AuthServiceImpl implements AuthService {
     @Autowired
     UserMapper userMapper;

@@ -9,6 +9,7 @@ import com.serenedream.blog.service.RoleService;
 import com.serenedream.blog.util.JwtUtil;
 import com.serenedream.blog.vo.LoginVO;
 import com.serenedream.blog.vo.RegisterVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RequestMapping("auth")
 @RestController
+@Slf4j
 public class AuthController {
     @Autowired
     private JwtUtil jwtUtil;

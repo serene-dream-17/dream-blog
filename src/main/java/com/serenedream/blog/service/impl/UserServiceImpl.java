@@ -7,6 +7,7 @@ import com.serenedream.blog.entity.User;
 import com.serenedream.blog.mapper.UserMapper;
 import com.serenedream.blog.service.UserService;
 import com.serenedream.blog.vo.UserVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
  * @Explanation:
  */
 @Service
+@Slf4j
 public class UserServiceImpl implements UserService {
     @Autowired
     UserMapper userMapper;

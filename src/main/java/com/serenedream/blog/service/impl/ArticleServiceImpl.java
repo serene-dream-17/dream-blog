@@ -13,6 +13,7 @@ import com.serenedream.blog.mapper.CategoryMapper;
 import com.serenedream.blog.service.ArticleService;
 import com.serenedream.blog.vo.ArticleDetailVO;
 import com.serenedream.blog.vo.ArticleListVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
  * @Explanation: ArticleService 实现类
  */
 @Service
+@Slf4j
 public class ArticleServiceImpl implements ArticleService {
     @Autowired
     ArticleMapper articleMapper;

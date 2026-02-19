@@ -3,6 +3,7 @@ package com.serenedream.blog.service.impl;
 import com.serenedream.blog.mapper.CategoryMapper;
 import com.serenedream.blog.service.CategoryService;
 import com.serenedream.blog.vo.CategoryVO;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +15,7 @@ import java.util.List;
  * @Explanation:
  */
 @Service
+@Slf4j
 public class CategoryServiceImpl implements CategoryService {
     @Autowired
     CategoryMapper categoryMapper;
