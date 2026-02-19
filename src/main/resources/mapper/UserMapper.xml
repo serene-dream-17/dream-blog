@@ -27,10 +27,10 @@
         user;
     </select>
 
-    <select id="selectByUsername" resultType="com.serenedream.blog.entity.User" parameterType="String">
-        SELECT user_no,name,sex,username,email,password,introduction,birthday,gmt_create,avatar_url
+    <select id="selectByUsername" resultMap="BaseResultMap" parameterType="String">
+        SELECT user_no, name, sex, username, email, password, introduction, birthday, gmt_create, avatar_url
         FROM user
-        WHERE username = #{username};
+        WHERE username = #{username} AND is_deleted = 0;
     </select>
 
     <insert id="insert" parameterType="com.serenedream.blog.entity.User" useGeneratedKeys="true" keyProperty="id">
