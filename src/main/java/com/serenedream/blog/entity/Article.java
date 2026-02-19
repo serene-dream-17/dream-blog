@@ -20,7 +20,7 @@ public class Article {
     // 作者用户编号
     private String userNo;
     // 分类ID
-    private Long categoryId;
+    private String categoryNo;
 
     // ============== 2. 文章内容 ==============
     // 文章标题

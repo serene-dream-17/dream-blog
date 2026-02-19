@@ -11,6 +11,7 @@ import com.serenedream.blog.entity.Category;
 import com.serenedream.blog.mapper.ArticleMapper;
 import com.serenedream.blog.mapper.CategoryMapper;
 import com.serenedream.blog.service.ArticleService;
+import com.serenedream.blog.util.JwtUtil;
 import com.serenedream.blog.vo.ArticleDetailVO;
 import com.serenedream.blog.vo.ArticleListVO;
 import lombok.extern.slf4j.Slf4j;
@@ -35,6 +36,9 @@ public class ArticleServiceImpl implements ArticleService {
 
     @Autowired
     CategoryMapper categoryMapper;
+
+    @Autowired
+    JwtUtil jwtUtil;
 
     @Override
     public List<ArticleListVO> list(int page, int length) {
@@ -68,21 +72,28 @@ public class ArticleServiceImpl implements ArticleService {
     public int articlePublish(ArticlePublishDTO articleDTO) {
         Article article = BeanUtil.copyProperties(articleDTO, Article.class);
         article.setArticleNo(IdUtil.fastSimpleUUID());
+        article.setUserNo(jwtUtil.getUserNoByToken(articleDTO.getUserToken()));
+
+        System.out.println("article = " + article);
+
         int result = articleMapper.articlePublish(article);
 
         if (result > 0) {
-            // 1. 获取当前分类
+            // 1. 获取当前分类对象
             Category cat = categoryMapper.selectByNo(articleDTO.getCategoryNo());
 
-            // 2. 解析 path，例如 "/1/10/100/"
-            // 注意：利用字符串分割拿到 [1, 10, 100]
-            List<Long> ids = Arrays.stream(cat.getPath().split("/"))
-                    .filter(s -> !s.isEmpty())
-                    .map(Long::valueOf)
-                    .collect(Collectors.toList());
+            if (cat != null && cat.getPath() != null) {
+                // 2. 解析 path，例如 "/C001/C00102/" -> 拿到 ["C001", "C00102"]
+                // 注意：这里不再转为 Long，直接收集为 String 列表
+                List<String> categoryNos = Arrays.stream(cat.getPath().split("/"))
+                        .filter(s -> !s.isEmpty())
+                        .collect(Collectors.toList());
 
-            // 3. 执行批量 +1
-            categoryMapper.increaseArticleCountBatch(ids);
+                // 3. 执行批量 +1（按 category_no 更新）
+                if (!categoryNos.isEmpty()) {
+                    categoryMapper.increaseArticleCountBatch(categoryNos);
+                }
+            }
         }
 
 

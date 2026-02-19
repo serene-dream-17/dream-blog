@@ -18,5 +18,9 @@ public interface CategoryMapper {
 
     Category selectByNo(@Param("categoryNo") String categoryNo);
 
-    int increaseArticleCountBatch(@Param("ids") List<Long> ids);
+    /**
+     * 根据分类业务编号列表批量增加文章计数
+     * @param categoryNos 分类编号列表
+     */
+    void increaseArticleCountBatch(@Param("categoryNos") List<String> categoryNos);
 }

@@ -113,8 +113,8 @@
         INSERT INTO article (article_no, title, content, summary, category_no, user_no,
                              cover_image, keywords, view_count, like_count, comment_count,
                              favorite_count, is_deleted, status, gmt_create, gmt_modified)
-        VALUES (#{articleNo}, #{title}, #{content}, #{summary}, #{categoryNo}, #{userNo},
-                #{coverImage}, #{keywords}, 0, 0, 0, 0, 0, 1, NOW(), NOW())
+        VALUES (#{article.articleNo}, #{article.title}, #{article.content}, #{article.summary}, #{article.categoryNo}, #{article.userNo},
+                #{article.coverImage}, #{article.keywords}, 0, 0, 0, 0, 0, 1, NOW(), NOW())
     </insert>
 
     <update id="articleUpdate" parameterType="com.serenedream.blog.entity.Article">
