@@ -13,15 +13,19 @@
         </encoder>
     </appender>
 
-    <!-- 2. 输出 INFO 级别到文件（滚动记录） -->
+    <!-- 2. INFO 级别日志 -->
     <appender name="INFO_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>logs/blog-info.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        <!-- 使用 SizeAndTimeBasedRollingPolicy，这是最标准的写法 -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 文件名格式：包含日期 %d 和 序号 %i -->
             <fileNamePattern>logs/history/blog-info-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
-            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
-                <maxFileSize>10MB</maxFileSize>
-            </timeBasedFileNamingAndTriggeringPolicy>
-            <maxHistory>30</maxHistory> <!-- 保留30天 -->
+            <!-- 单个日志文件最大 10MB -->
+            <maxFileSize>10MB</maxFileSize>
+            <!-- 日志保留 30 天 -->
+            <maxHistory>30</maxHistory>
+            <!-- 所有日志文件总大小限制（可选） -->
+            <totalSizeCap>1GB</totalSizeCap>
         </rollingPolicy>
         <encoder>
             <pattern>${FILE_LOG_PATTERN}</pattern>
@@ -29,26 +33,27 @@
         <filter class="ch.qos.logback.classic.filter.LevelFilter">
             <level>INFO</level>
             <onMatch>ACCEPT</onMatch>
-            <onMismatch>NEUTRAL</onMismatch>
+            <onMismatch>DENY</onMismatch>
         </filter>
     </appender>
 
-    <!-- 3. 输出 ERROR 级别到文件 -->
+    <!-- 3. ERROR 级别日志 -->
     <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>logs/blog-error.log</file>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 修复点：这里的 %i 必须配合下面的 maxFileSize 使用 -->
             <fileNamePattern>logs/history/blog-error-%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
             <maxHistory>30</maxHistory>
         </rollingPolicy>
         <encoder>
             <pattern>${FILE_LOG_PATTERN}</pattern>
         </encoder>
         <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
-            <level>ERROR</level> <!-- 只记录ERROR及以上 -->
+            <level>ERROR</level>
         </filter>
     </appender>
 
-    <!-- 开发环境：INFO 级别 -->
     <root level="INFO">
         <appender-ref ref="CONSOLE" />
         <appender-ref ref="INFO_FILE" />
